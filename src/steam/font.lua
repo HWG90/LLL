@@ -57,11 +57,11 @@ function F.new(memory,game,at)
             local function read(offset,count) return read_address(base+offset,count) end
             local pe=u32(read(0x3c,4))
             if not pe or pe<0x40 or pe>0x1000 or u32(read(pe,4))~=0x4550
-                or u32(read(pe+8,4))~=0x6AF322C1
-                or u32(read(pe+80,4))~=0x3382000
-                or u32(read(pe+88,4))~=0x2ED4502 then return nil end
-            local font,atlas=hash(read(0x312D998,8)),hash(read(0x312E618,8))
-            local owner=pointer(read(0x3180C08,8))
+                or u32(read(pe+8,4))~=0x6B071448
+                or u32(read(pe+80,4))~=0x356E000
+                or u32(read(pe+88,4))~=0x30C411B then return nil end
+            local font,atlas=hash(read(0x33121E8,8)),hash(read(0x3312E68,8))
+            local owner=pointer(read(0x33611E8,8))
             local material=owner and hash(read_address(owner+24,8))
             if not font or not atlas or not material then return nil end
             local I,app=sr.IdString64,sr.Application

@@ -14,8 +14,8 @@
 
 #define MAX_WATCHES 256
 #define MAX_REQUEST (64u * 1024u * 1024u)
-static const char EXE_SHA[] = "b434f6f326b7759978265f5863ef72e3c5edd4aa5315cc1ef4b640d204eae0bb";
-static const char GAME_SHA[] = "08b756f535cdb9bdd1b4953fba53c3dfacd25730a155ea6593e5de63211acf5f";
+static const char EXE_SHA[] = "c9f27f28b4bbcd856819930b4eb4db47b7e4cc812532e8e1d81264d3eb5c24b6";
+static const char GAME_SHA[] = "cffb44cbdd24c1ea0681eb81337ea5c15a9dbc19523a5e6711e9ace3db2ca46f";
 static wchar_t home[MAX_PATH], request_file[MAX_PATH], response_file[MAX_PATH], events_file[MAX_PATH];
 static wchar_t executable[32768], game_root[32768];
 static int initialized, supported;

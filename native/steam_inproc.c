@@ -31,8 +31,8 @@
 #define LLL_INPROC_MAX_WATCHES 256u
 #define LLL_INPROC_MAX_REQUEST (64u * 1024u * 1024u)
 /* The service build's pins (steam_files.c EXE_SHA/GAME_SHA); test_steam_inproc.c checks they agree. */
-static const char lll_inproc_exe_sha[] = "b434f6f326b7759978265f5863ef72e3c5edd4aa5315cc1ef4b640d204eae0bb";
-static const char lll_inproc_game_sha[] = "08b756f535cdb9bdd1b4953fba53c3dfacd25730a155ea6593e5de63211acf5f";
+static const char lll_inproc_exe_sha[] = "c9f27f28b4bbcd856819930b4eb4db47b7e4cc812532e8e1d81264d3eb5c24b6";
+static const char lll_inproc_game_sha[] = "cffb44cbdd24c1ea0681eb81337ea5c15a9dbc19523a5e6711e9ace3db2ca46f";
 
 typedef struct LLLInprocWatch { wchar_t *path; HANDLE handle; uint32_t generation; int ancestor; } LLLInprocWatch;
 static LLLInprocWatch lll_inproc_watches[LLL_INPROC_MAX_WATCHES];

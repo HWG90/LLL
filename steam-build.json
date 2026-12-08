@@ -1,9 +1,9 @@
 {
-  "build_id": "26568081",
-  "status": "development candidate for 26568081; live validation pending",
+  "build_id": "26926980",
+  "status": "development candidate for 26926980; live validation pending",
   "game": {
-    "bin/helldivers2.exe": "b434f6f326b7759978265f5863ef72e3c5edd4aa5315cc1ef4b640d204eae0bb",
-    "data/game/game.dll": "08b756f535cdb9bdd1b4953fba53c3dfacd25730a155ea6593e5de63211acf5f"
+    "bin/helldivers2.exe": "c9f27f28b4bbcd856819930b4eb4db47b7e4cc812532e8e1d81264d3eb5c24b6",
+    "data/game/game.dll": "cffb44cbdd24c1ea0681eb81337ea5c15a9dbc19523a5e6711e9ace3db2ca46f"
   },
   "stock_startup_sha256": "e0c2f6b48225c07cc612d9f412c9b050abcf5c04093dd5f2b9b425d8878d0841"
 }

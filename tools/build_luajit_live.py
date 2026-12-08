@@ -1,12 +1,12 @@
-"""Compose LLL's LuaJIT build for the LuaJIT VM boot runtime (Steam build 26088801).
+"""Compose LLL's LuaJIT build for the LuaJIT VM boot runtime (Steam build 26926980).
 
 After the boot handoff the game's Lua VM is LuaJIT, so LLL runs its own LuaJIT platform
 (src/platform.lua: files, folders and module reads through ffi/kernel32) instead of the
 Steam Lua 5.1 build's external helper, pipes and cffi module. Assembled like build.py's
 LuaJIT build with the Steam release's stock startup and wrapper:
   - every module in MODULES, LuaJIT variants (platform, ui, ui/capture, ui/font);
-  - ui/font with build 26088801's HUD font layout (the values steam/font.lua uses);
-  - the 26088801 exe/game.dll pair; the build has no lua51.dll, so native JIT access stays off;
+  - ui/font with build 26926980's HUD font layout (the values steam/font.lua uses);
+  - the 26926980 exe/game.dll pair; the build has no lua51.dll, so native JIT access stays off;
   - LLL's manager capture helper (native/library.txt names it; pass its DLL);
   - the stock startup script read from the installed game and checked by fingerprint.
 The output is the LLL source the runtime's handoff embeds. Builds nothing else.
@@ -25,9 +25,9 @@ from steam_resources import SteamResources
 
 ROOT = Path(__file__).resolve().parents[1]
 CAPTURE = (ROOT / 'native/library.txt').read_text(encoding='utf-8').strip()
-# Old build -> 26088801: PE timestamp, image size, checksum; font, atlas, material owner.
-FONT = {'0x6AB3B43F': '0x6AD7C05D', '0x4744000': '0x3382000', '0xECDA6F': '0x2ED14F0',
-        '0x3772268': '0x312D998', '0x3772EE8': '0x312E618', '0x37C5478': '0x3180C08'}
+# Old build -> 26926980: PE timestamp, image size, checksum; font, atlas, material owner.
+FONT = {'0x6AB3B43F': '0x6B071448', '0x4744000': '0x356E000', '0xECDA6F': '0x30C411B',
+        '0x3772268': '0x33121E8', '0x3772EE8': '0x3312E68', '0x37C5478': '0x33611E8'}
 
 
 def stock_startup(game):
