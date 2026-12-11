@@ -2,7 +2,7 @@
  * protocol (steam_service.c) through a direct call from LLL's Lua transport (src/steam/transport_inproc.lua) on the
  * game thread, so platform.lua and every API built on it stay unchanged. No process is started and no code is patched.
  *  - Files (ops 0-9): steam_files.c and steam_service.c's operations, written to a reply buffer instead of the
- *    request/response files and pipes. The handshake checks the same two stock hashes.
+ *    request/response files and pipes. The handshake makes the same stock startup proof (steam_stock.c).
  *  - Keyboard leases (16-18): steam_keyboard.c, included unchanged; its worker thread lives in the game process.
  *  - Pointer (10-12): steam_pointer.c's snapshots. RawInput allows one mouse target per process, and inside the game
  *    that target is normally the game's own. A lease then reads the packets the game already receives through a
@@ -30,9 +30,8 @@
 
 #define LLL_INPROC_MAX_WATCHES 256u
 #define LLL_INPROC_MAX_REQUEST (64u * 1024u * 1024u)
-/* The service build's pins (steam_files.c EXE_SHA/GAME_SHA); test_steam_inproc.c checks they agree. */
-static const char lll_inproc_exe_sha[] = "c9f27f28b4bbcd856819930b4eb4db47b7e4cc812532e8e1d81264d3eb5c24b6";
-static const char lll_inproc_game_sha[] = "cffb44cbdd24c1ea0681eb81337ea5c15a9dbc19523a5e6711e9ace3db2ca46f";
+/* No game build pin: the same stock startup proof as the external service (steam_stock.c). */
+#include "steam_stock.c"
 
 typedef struct LLLInprocWatch { wchar_t *path; HANDLE handle; uint32_t generation; int ancestor; } LLLInprocWatch;
 static LLLInprocWatch lll_inproc_watches[LLL_INPROC_MAX_WATCHES];
@@ -66,32 +65,6 @@ static uint64_t lll_inproc_resource_hash(const unsigned char *bytes, size_t leng
     for (size_t index = 0; index < length - offset; ++index) word |= (uint64_t)bytes[offset + index] << (index * 8);
     if (offset < length) value = (value ^ word) * mix;
     value ^= value >> 47; value *= mix; return value ^ (value >> 47);
-}
-static int lll_inproc_hash_file(const wchar_t *path, char output[65]) {
-    BCRYPT_ALG_HANDLE algorithm = NULL;
-    BCRYPT_HASH_HANDLE hash = NULL;
-    HANDLE file = INVALID_HANDLE_VALUE;
-    static unsigned char buffer[65536];
-    unsigned char value[32];
-    DWORD count;
-    int ok = 0;
-    if (BCryptOpenAlgorithmProvider(&algorithm, BCRYPT_SHA256_ALGORITHM, NULL, 0) < 0) goto done;
-    if (BCryptCreateHash(algorithm, &hash, NULL, 0, NULL, 0, 0) < 0) goto done;
-    file = CreateFileW(path, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, NULL, OPEN_EXISTING, 0, NULL);
-    if (file == INVALID_HANDLE_VALUE) goto done;
-    for (;;) {
-        if (!ReadFile(file, buffer, sizeof(buffer), &count, NULL)) goto done;
-        if (!count) break;
-        if (BCryptHashData(hash, buffer, count, 0) < 0) goto done;
-    }
-    if (BCryptFinishHash(hash, value, sizeof(value), 0) < 0) goto done;
-    for (count = 0; count < 32; ++count) sprintf_s(output + count * 2, 3, "%02x", value[count]);
-    ok = 1;
-done:
-    if (file != INVALID_HANDLE_VALUE) CloseHandle(file);
-    if (hash) BCryptDestroyHash(hash);
-    if (algorithm) BCryptCloseAlgorithmProvider(algorithm, 0);
-    return ok;
 }
 
 /* The running executable and game.dll. Tests substitute fixed paths at compilation. */
@@ -127,10 +100,15 @@ static void lll_inproc_start(void) {
     wcscpy_s(lll_inproc_root, 32768, lll_inproc_executable);
     end = wcsrchr(lll_inproc_root, L'\\'); if (!end) goto refused; *end = 0;
     end = wcsrchr(lll_inproc_root, L'\\'); if (!end || _wcsicmp(end, L"\\bin")) goto refused; *end = 0;
-    lll_inproc_supported = lll_inproc_hash_file(lll_inproc_executable, hash) && !strcmp(hash, lll_inproc_exe_sha) &&
-                           lll_inproc_hash_file(game, hash) && !strcmp(hash, lll_inproc_game_sha);
-    lll_inproc_note(lll_inproc_supported ? "Stock game hashes verified; in-process filesystem, keyboard and pointer service ready (LuaJIT runtime, no helper process)"
-                                         : "Refused: installed game hashes do not match this service build");
+    {
+        const char *why = NULL;
+        lll_inproc_supported = lll_stock_verified(lll_inproc_root, hash, &why);
+        if (lll_inproc_supported)
+            lll_inproc_note("Stock startup script verified (%s); no game build pin; in-process filesystem, keyboard and pointer service ready (LuaJIT runtime, no helper process)", hash);
+        else
+            lll_inproc_note("Refused: %s (stock startup %s; the boot wrapper carries %s)", why, hash[0] ? hash : "unread", lll_stock_startup_sha);
+    }
+    (void)game;
     return;
 refused:
     lll_inproc_root[0] = 0;

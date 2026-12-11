@@ -310,9 +310,19 @@ int WINAPI wWinMain(HINSTANCE instance,HINSTANCE previous,PWSTR command,int show
     wcscpy_s(game_root,32768,root);
     swprintf_s(executable,32768,L"%s\\bin\\helldivers2.exe",root);
     swprintf_s(dll,32768,L"%s\\data\\game\\game.dll",root);
-    supported=hash_file(executable,hash)&&!strcmp(hash,EXE_SHA)&&hash_file(dll,hash)&&!strcmp(hash,GAME_SHA);
-    if (!supported) { note("Refused: installed game hashes do not match this service build");goto done; }
-    note("Stock game hashes verified; awaiting local Lua filesystem client");
+    {
+        const char *why=NULL;
+        supported=GetFileAttributesW(executable)!=INVALID_FILE_ATTRIBUTES&&GetFileAttributesW(dll)!=INVALID_FILE_ATTRIBUTES&&
+                  lll_stock_verified(root,hash,&why);
+        char line[320];
+        if (!supported) {
+            snprintf(line,sizeof(line),"Refused: %s (stock startup %s; the boot wrapper carries %s)",why?why:"game files missing",
+                hash[0]?hash:"unread",lll_stock_startup_sha);
+            note(line);goto done;
+        }
+        snprintf(line,sizeof(line),"Stock startup script verified (%s); no game build pin; awaiting local Lua filesystem client",hash);
+        note(line);
+    }
     swprintf_s(incoming_name,256,L"\\\\.\\pipe\\%s_request",token);
     swprintf_s(outgoing_name,256,L"\\\\.\\pipe\\%s_response",token);
     io_event=CreateEventW(NULL,TRUE,FALSE,NULL);if (!io_event) goto done;

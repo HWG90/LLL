@@ -18,31 +18,9 @@ static bool readable(const void *ptr, size_t count, bool code=false) {
     if (code) return p==PAGE_EXECUTE_READ || p==PAGE_EXECUTE_READWRITE || p==PAGE_EXECUTE_WRITECOPY;
     return p==PAGE_READONLY || p==PAGE_READWRITE || p==PAGE_WRITECOPY || p==PAGE_EXECUTE_READ || p==PAGE_EXECUTE_READWRITE || p==PAGE_EXECUTE_WRITECOPY;
 }
-static bool expected_file() {
-    wchar_t path[32768];
-    DWORD length=GetModuleFileNameW(nullptr,path,32768);
-    if (!length || length>=32768) return fail("Cannot resolve host executable path");
-    HANDLE file=CreateFileW(path,GENERIC_READ,FILE_SHARE_READ|FILE_SHARE_WRITE|FILE_SHARE_DELETE,nullptr,OPEN_EXISTING,0,nullptr);
-    if (file==INVALID_HANDLE_VALUE) return fail("Cannot read host executable");
-    BCRYPT_ALG_HANDLE algorithm=nullptr;BCRYPT_HASH_HANDLE hash=nullptr;
-    unsigned char buffer[65536],digest[32];DWORD count;bool ok=false;
-    if (BCryptOpenAlgorithmProvider(&algorithm,BCRYPT_SHA256_ALGORITHM,nullptr,0)>=0 && BCryptCreateHash(algorithm,&hash,nullptr,0,nullptr,0,0)>=0) {
-        ok=true;
-        for (;;) {
-            if (!ReadFile(file,buffer,sizeof(buffer),&count,nullptr)) {ok=false;break;}
-            if (!count) break;
-            if (BCryptHashData(hash,buffer,count,0)<0) {ok=false;break;}
-        }
-        if (ok) ok=BCryptFinishHash(hash,digest,32,0)>=0;
-    }
-    if (hash) BCryptDestroyHash(hash);
-    if (algorithm) BCryptCloseAlgorithmProvider(algorithm,0);
-    CloseHandle(file);
-    const unsigned char expected[32]={0xc9,0xf2,0x7f,0x28,0xb4,0xbb,0xcd,0x85,0x68,0x19,0x93,0x0b,0x4e,0xb4,0xdb,0x47,0xb7,0xe4,0xcc,0x81,0x25,0x32,0xe8,0xe1,0xd8,0x12,0x64,0xd3,0xeb,0x5c,0x24,0xb6};
-    return (ok && !std::memcmp(digest,expected,32)) || fail("Unsupported host executable; expected Helldivers 2 build 26926980");
-}
 static bool bind_current_host() {
-    if (!expected_file()) return false;
+    // No build pin (the executable is not hashed): every binding below is proven by its LuaApi table slot
+    // holding exactly that function and the function starting with exactly those bytes.
     auto base=reinterpret_cast<unsigned char *>(GetModuleHandleW(nullptr));
     if (!readable(base,sizeof(IMAGE_DOS_HEADER))) return fail("Unreadable host header");
     auto dos=reinterpret_cast<const IMAGE_DOS_HEADER *>(base);

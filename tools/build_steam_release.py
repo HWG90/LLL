@@ -13,7 +13,7 @@ import re
 
 from archive import LUA_TYPE, write
 from build import MODULES
-from build_steam_probe import ENTRY, GAME, STOCK_STARTUP_SHA256, digest
+from build_steam_probe import ENTRY, GAME, PROFILE, STOCK_STARTUP_SHA256, digest
 from lua51_chunk import convert
 from steam_resources import SteamResources
 from steam_launcher import command as launcher_command
@@ -41,8 +41,9 @@ def source(stock, pipe, platform_source=None, developer=False, launcher=None, re
         'local LLL_STEAM_SERVICE={pipe='+json.dumps(pipe)+',launcher='+launcher_code
         +('' if release_label is None else ',release='+json.dumps(release_label))+'}',
         'local LLL_STEAM_TRANSPORT=(function()\n'+(ROOT/'src/steam/transport.lua').read_text()+'\nend)()',
-        'local LLL_STEAM_BUILDS=' + '{exe_sha256=' + json.dumps(GAME['bin/helldivers2.exe'])
-        + ',game_sha256=' + json.dumps(GAME['data/game/game.dll']) + '}',
+        # Reported only (LiveLuaLoader.log "Build supported: ..."): nothing is pinned to these files.
+        'local LLL_STEAM_BUILDS=' + '{exe_sha256=' + json.dumps('not pinned (checked on ' + PROFILE['build_id'] + ')')
+        + ',game_sha256=' + json.dumps('not pinned; stock startup ' + STOCK_STARTUP_SHA256[:16] + ' proven by the service') + '}',
         'local LLL_STEAM_INPUT=(function()\n' + (ROOT / 'src/steam/input.lua').read_text() + '\nend)()',
         'local LLL_STEAM_INPUT_SERVICE=(function()\n' + (ROOT / 'src/steam/input_service.lua').read_text() + '\nend)()',
         'local LLL_STEAM_SCREENSHOT_SERVICE=(function()\n' + (ROOT / 'src/steam/screenshot_service.lua').read_text() + '\nend)()',
@@ -77,9 +78,7 @@ def build(game, service, output, developer=False, portable=False,
         raise ValueError('Portable releases need a valid label and no developer relay')
     if any(not re.fullmatch(r'[0-9a-f]{64}',value) for value in known_lll_patches):
         raise ValueError('Known LLL startup patches need exact SHA256 fingerprints')
-    for path, expected in GAME.items():
-        if digest((game / path).read_bytes()) != expected:
-            raise ValueError('Unsupported installed game: ' + path)
+    # No build pin: only the stock startup script's fingerprint is required (checked below).
     service_name = (service / 'service.txt').read_text().strip()
     service_bytes = (service / service_name).read_bytes()
     if service_name != 'lll_steam_service_' + digest(service_bytes)[:16] + '.exe':

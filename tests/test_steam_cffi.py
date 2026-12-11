@@ -39,8 +39,10 @@ class CffiLoader(unittest.TestCase):
         from build_steam_probe import GAME,STOCK_STARTUP_SHA256
         profile=json.loads((ROOT/'steam-build.json').read_text())
         native=(ROOT/'native/steam_files.c').read_text()
-        self.assertEqual(profile['build_id'],'26926980')
         self.assertEqual(GAME,profile['game'])
         self.assertEqual(STOCK_STARTUP_SHA256,profile['stock_startup_sha256'])
-        for h in GAME.values():self.assertIn('"'+h+'"',native)
+        # No build pin: the service proves the stock startup script, never the game files' hashes.
+        for h in GAME.values():self.assertNotIn(h,native)
+        stock=(ROOT/'native/steam_stock.c').read_text()
+        self.assertIn('"'+STOCK_STARTUP_SHA256+'"',stock)
 if __name__=='__main__':unittest.main()

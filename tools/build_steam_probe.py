@@ -26,9 +26,6 @@ def digest(data):
 def build(game, output):
     from lupa import lua51
     game, output = Path(game).resolve(), Path(output).resolve()
-    for relative, expected in GAME.items():
-        if digest((game / relative).read_bytes()) != expected:
-            raise ValueError('Unsupported stock build: ' + relative)
     stock = SteamResources(game / 'data')
     matches = [row for row in stock.resources('9ba626afa44a3aa3') if row[0] == ENTRY]
     if len(matches) != 1 or matches[0][1] != LUA_TYPE:

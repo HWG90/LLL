@@ -1,5 +1,5 @@
 local PORT51={kind=type,number=tonumber}
--- Read the already loaded HUD font; exact-build gates precede descriptor reads.
+-- Read the already loaded HUD font; byte proofs of the loading code precede descriptor reads (no build pin).
 -- Layout provenance: Epic LUT src/platform/ui_font.lua and Pick-your-bots
 -- Test36 Source/replace_automatons.lua:7061-7089. No scan or memory writes.
 local F={}
@@ -55,11 +55,19 @@ function F.new(memory,game,at)
             if PORT51.kind(base)~='number' or base<0x10000 or base>=0x800000000000 or base~=math.floor(base) then return nil end
             local function read_address(address,count) return memory.read(at and at(address) or address,count) end
             local function read(offset,count) return read_address(base+offset,count) end
-            local pe=u32(read(0x3c,4))
-            if not pe or pe<0x40 or pe>0x1000 or u32(read(pe,4))~=0x4550
-                or u32(read(pe+8,4))~=0x6B071448
-                or u32(read(pe+80,4))~=0x356E000
-                or u32(read(pe+88,4))~=0x30C411B then return nil end
+            -- No build pin: each global is read only when the game.dll instruction that loads it is found with
+            -- exactly the bytes of a checked build (its RIP displacement names the global). Rows: builds 26926980
+            -- and 27243501 (builds/27243501/maps/lll/font.proofs.json). A cold or changed page leaves the debug font.
+            local function proven(rows)
+                for _,row in ipairs(rows) do
+                    local want=row[2]
+                    local got=read(row[1],#want/2)
+                    if PORT51.kind(got)=='string' and #got==#want/2
+                        and got:gsub('.',function(c)return string.format('%02x',c:byte())end)==want then return true end
+                end
+                return false
+            end
+            if not proven({{0x13A78F4,'488b3deda8f601f3450f108ec4000000'},{0x13A78E4,'488b3dfda8f601f3450f108ec4000000'}}) or not proven({{0x13A7904,'488b355db5f601410f28cc450f28dcf30f590df5610401'},{0x13A78F4,'488b356db5f601410f28cc450f28dcf30f590df5610401'}}) or not proven({{0x13A78E0,'488b1d0199fb01440f28e6f3440f5925984e0401'},{0x13A78D0,'488b1d1199fb01440f28e6f3440f5925984e0401'}}) then return nil end
             local font,atlas=hash(read(0x33121E8,8)),hash(read(0x3312E68,8))
             local owner=pointer(read(0x33611E8,8))
             local material=owner and hash(read_address(owner+24,8))

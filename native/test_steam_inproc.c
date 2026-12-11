@@ -115,7 +115,8 @@ int wmain(int count, wchar_t **arguments) {
     wcscpy_s(test_root, 32768, arguments[2]);
 
     /* 1. Pins, hash, font reader. */
-    CHECK(!strcmp(EXE_SHA, lll_inproc_exe_sha) && !strcmp(GAME_SHA, lll_inproc_game_sha), "pins differ from steam_files.c");
+    { char found[65]; const char *why = NULL;
+      CHECK(lll_stock_verified(test_root, found, &why), "stock startup proof of the test game (%s)", why ? why : found); }
     for (unsigned length = 0; length < 40; ++length) {
         for (unsigned index = 0; index < length; ++index) bytes[index] = (unsigned char)(index * 37 + length);
         CHECK(resource_hash(bytes, length) == lll_inproc_resource_hash(bytes, length), "resource hash differs at length %u", length);

@@ -31,9 +31,6 @@ FONT = {'0x6AB3B43F': '0x6B071448', '0x4744000': '0x356E000', '0xECDA6F': '0x30C
 
 
 def stock_startup(game):
-    for path, expected in GAME.items():
-        if digest((game / path).read_bytes()) != expected:
-            raise ValueError('Unsupported installed game: ' + path)
     files = SteamResources(game / 'data')
     matches = [row for row in files.resources('9ba626afa44a3aa3') if row[0] == ENTRY]
     if len(matches) != 1 or matches[0][1] != LUA_TYPE:

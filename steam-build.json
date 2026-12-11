@@ -1,9 +1,9 @@
 {
-  "build_id": "26926980",
-  "status": "development candidate for 26926980; live validation pending",
+  "build_id": "27243501",
+  "status": "no game build pin: LLL runs on any build whose stock startup script has stock_startup_sha256 (checked in game by the Steam service, native/steam_stock.c); 'game' records the build it was last checked on",
   "game": {
-    "bin/helldivers2.exe": "c9f27f28b4bbcd856819930b4eb4db47b7e4cc812532e8e1d81264d3eb5c24b6",
-    "data/game/game.dll": "cffb44cbdd24c1ea0681eb81337ea5c15a9dbc19523a5e6711e9ace3db2ca46f"
+    "bin/helldivers2.exe": "d37ee15226f43648e4a8b5de3d1d5ae510cb3231dff06c07516d9df550558f57",
+    "data/game/game.dll": "4b7c8588ca69e91d5b90371c85643328e258c823af39b95c5591c746ef87dc70"
   },
   "stock_startup_sha256": "e0c2f6b48225c07cc612d9f412c9b050abcf5c04093dd5f2b9b425d8878d0841"
 }

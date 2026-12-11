@@ -14,8 +14,9 @@
 
 #define MAX_WATCHES 256
 #define MAX_REQUEST (64u * 1024u * 1024u)
-static const char EXE_SHA[] = "c9f27f28b4bbcd856819930b4eb4db47b7e4cc812532e8e1d81264d3eb5c24b6";
-static const char GAME_SHA[] = "cffb44cbdd24c1ea0681eb81337ea5c15a9dbc19523a5e6711e9ace3db2ca46f";
+/* No game build pin: the service runs on any build whose stock startup script is the one the boot wrapper carries
+ * (steam_stock.c). The executable and game.dll are not hashed. */
+#include "steam_stock.c"
 static wchar_t home[MAX_PATH], request_file[MAX_PATH], response_file[MAX_PATH], events_file[MAX_PATH];
 static wchar_t executable[32768], game_root[32768];
 static int initialized, supported;
@@ -40,31 +41,6 @@ static uint64_t resource_hash(const unsigned char *bytes, size_t length) {
     value ^= value >> 47; value *= mix; return value ^ (value >> 47);
 }
 
-static int hash_file(const wchar_t *path, char output[65]) {
-    BCRYPT_ALG_HANDLE algorithm = NULL;
-    BCRYPT_HASH_HANDLE hash = NULL;
-    HANDLE file = INVALID_HANDLE_VALUE;
-    unsigned char buffer[65536], value[32];
-    DWORD count;
-    int ok = 0;
-    if (BCryptOpenAlgorithmProvider(&algorithm, BCRYPT_SHA256_ALGORITHM, NULL, 0) < 0) goto done;
-    if (BCryptCreateHash(algorithm, &hash, NULL, 0, NULL, 0, 0) < 0) goto done;
-    file = CreateFileW(path, GENERIC_READ, FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE, NULL, OPEN_EXISTING, 0, NULL);
-    if (file == INVALID_HANDLE_VALUE) goto done;
-    for (;;) {
-        if (!ReadFile(file, buffer, sizeof(buffer), &count, NULL)) goto done;
-        if (!count) break;
-        if (BCryptHashData(hash, buffer, count, 0) < 0) goto done;
-    }
-    if (BCryptFinishHash(hash, value, sizeof(value), 0) < 0) goto done;
-    for (count = 0; count < 32; ++count) sprintf_s(output + count * 2, 3, "%02x", value[count]);
-    ok = 1;
-done:
-    if (file != INVALID_HANDLE_VALUE) CloseHandle(file);
-    if (hash) BCryptDestroyHash(hash);
-    if (algorithm) BCryptCloseAlgorithmProvider(algorithm, 0);
-    return ok;
-}
 
 static void initialize(void) {
     wchar_t module[32768], *end;
@@ -85,10 +61,8 @@ static void initialize(void) {
     wcscpy_s(game_root, 32768, executable);
     end = wcsrchr(game_root, L'\\'); if (!end) return; *end = 0;
     end = wcsrchr(game_root, L'\\'); if (!end || _wcsicmp(end, L"\\bin")) return; *end = 0;
-    if (!hash_file(executable, hash) || strcmp(hash, EXE_SHA)) return;
     if (!GetModuleHandleW(L"game.dll") || !GetModuleFileNameW(GetModuleHandleW(L"game.dll"), module, 32768)) return;
-    if (!hash_file(module, hash) || strcmp(hash, GAME_SHA)) return;
-    supported = 1;
+    { const char *why; supported = lll_stock_verified(game_root, hash, &why); }
 }
 
 static FILE *reply_begin(const wchar_t *destination) {
