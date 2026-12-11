@@ -37,7 +37,10 @@ int main(int argc, char **argv) {
     CHECK(foreign);
     CHECK(bootstrap(foreign)==0);
     CHECK(!is_bound());
-    CHECK(std::strstr(boot_status(), "Unsupported host executable"));
+    // No build pin: a foreign host is refused by the binding proof (its image has no LuaApi table, or the
+    // slots and prologues differ), not by a file hash.
+    CHECK(std::strstr(boot_status(), "Host image too small for LuaApi") || std::strstr(boot_status(), "LuaApi validation failed")
+          || std::strstr(boot_status(), "Unreadable host LuaApi table"));
     lua_close(foreign);
 #endif
     Hd2LuaApi api = {};
