@@ -6,6 +6,10 @@
 > LuaJIT VM (the whole Vanilla Plus Megapack, builds 26088801 and 26251122) are in [bingus-conversions/](bingus-conversions/).
 > tyrypyrking's HD2 Transmog Foundation converted to build 26251122 is in [transmog-conversions/](transmog-conversions/).
 >
+> **Steam build 27243501 (Update 8.0.1):** [R38-27243501-luajit.1](https://github.com/HWG90/LLL/releases/tag/R38-27243501-luajit.1),
+> one HD2 Arsenal zip, the same mod as luajit.2. No game build pin: LLL, cffi, the HUD font and the runtime
+> check the game code they use instead of the game's file hashes.
+>
 > **Steam build 26251122:** [R38-26251122-luajit.2](https://github.com/HWG90/LLL/releases/tag/R38-26251122-luajit.2),
 > one HD2 Arsenal zip. LLL's Steam build runs in LuaJIT with its Steam helper served inside the game
 > (no helper process, see [docs/STEAM-INPROC.md](docs/STEAM-INPROC.md)); Lua 5.1 fallback with the helper.
