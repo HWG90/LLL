@@ -1,0 +1,371 @@
+{
+ "format": "Stingray patch archive",
+ "vm": "LuaJIT 2.1 (LLL LuaJIT boot), plain source, no PORT51/cffi adapter",
+ "loader": "LLL live_lua_api 1 (on_enable/on_update/on_disable); CowboyBingusModLoader is LLL's",
+ "game_build": "27243501 (Update 8.0.1; no build lock, stamps 0x6b18354f / 0x6b1875f4 are labels only)",
+ "previous_build": {
+  "build": "26926980",
+  "guid": "fdb653b0-493b-5529-b3f9-c5ed697e6a20",
+  "package": "<arsenal library>/DiverKit-8.14.31-LuaJIT-26926980-r15",
+  "build_tag": "diverkit-alpha8.14.31-luajit-26926980-r15"
+ },
+ "port_27243501": {
+  "maps": "<porting workspace>/builds/27243501/maps/diverkit",
+  "rewrite": "apply_27243501.py",
+  "from": "r15 0b08911d",
+  "game_windows": 130,
+  "game_windows_moved": 97,
+  "capture_states": {
+   "capture agrees": 66,
+   "cold": 61,
+   "capture": 2,
+   "read in game": 1
+  },
+  "unknown_targets": [],
+  "edits": [
+   "local BUILD='diverkit-alpha8.14.31-luajit-26926980-r15'",
+   "assert(layout.stamp==0x6b071448,'DiverKit requires the verified current patch')",
+   "local direct=layout.stamp==0x6b071448",
+   "assert(layout and layout.stamp==0x6b071448 and layout.image_size==0x356e000,\n        'Weap",
+   "layout and layout.stamp==0x6b071448 and layout.image_size==0x356e000,'Stratagem initializa",
+   "local direct=image.stamp==0x6b071448",
+   "assert(rva==0x13824c0 and Compat.resident(context,0x1365e60),'Weapon entry has no resident",
+   "if p.name=='weapon_ui_arguments' and p.rva==0x149200c and not p.cold",
+   "assert((entry==nil and entry_protect==0x01) or entry==prefix,'Weapon null-payload branch c",
+   "local strat_guard=string.char(0x83,0xfa,4,0x0f,0x83,0xbc,0,0,0) -- cmp edx,4; jae ret",
+   "assert(Compat.address(context,0x189cf80)==0x18db1e0 and Compat.address(context,0x189d050)=",
+   "local at=context.game+0x18db1e0\n    assert(protect(0x1491df0)==0x20 and api.read(context.g",
+   "assert(protect(0x18db1e0)==0x20 and api.read(at,9)==strat_guard",
+   "layout.proofs[#layout.proofs+1]={name=s.name,rva=p.found,bytes=p.actual,cold=p.cold,symbol",
+   "if PrivatePatches.normalize(context,s.name,s.rva,actual,s.bytes)~=s.bytes then\n           ",
+   "-- resident=true also requires every window the game had not run yet at resolution",
+   "if actual and PrivatePatches.normalize(context,s.name,s.rva,actual,s.bytes)==s.bytes then ",
+   "overlap=math.max(overlap,#p.bytes-1);patterns[#patterns+1]=p\n    end",
+   "context=prepare(file);assert(context and signatures_ok(file,context),'Unsupported game lay",
+   "ministry_override=MinistryOverride.new(context,store,report)\n        last_played=LastPlaye",
+   "local ok,why=coroutine.resume(initializing);assert(ok,why)\n            if coroutine.status",
+   "local function owned(context,item,u32,key_offset,report)",
+   "local count=u32(inventory+0x1ce0)\n    assert(count>=1 and count<=4096,'Progression catalog",
+   "else allowed=entry.index==0 or owned(context,entry.id,u32) end",
+   "assert(name=='title' or name=='player_card','Invalid cosmetic category')\n    local watched",
+   "for i=0,count-1 do local k=u32(inventory+0xb9ce4+i*24+(key_offset or 8));if lookup.first[k",
+   "for i=0,count-1 do\n        local entry=inventory+0xb9ce4+i*24\n        local index=u32(entr",
+   "local records={}\n    for i=0,count-1 do\n        local entry=progression+0xb9ce4+i*24\n     ",
+   "local offers={}\n    for i=0,count-1 do\n        local at=progression+0xb9ce4+i*24;local off"
+  ],
+  "stamp_gate": "removed (no build lock); PE sanity and image size >= 16 MiB only",
+  "setter_warmup": "removed: weapon and stratagem setters are only read, never called to warm their pages",
+  "image_sha256": {
+   "game": "83314d2f007e9ebd4d92d87d3e846c6dfeda851cbef56d7c029bdea5f9ae2024",
+   "exe": "82d98ca156b1f751be583a0c73d696e2b8a75e432ebadd22ed767decd5ad1f52"
+  }
+ },
+ "guid": "d5291c43-d348-5d7a-b671-4c064c361cde",
+ "port_revision": "r16",
+ "build_tag": "diverkit-alpha8.14.31-luajit-27243501-r16",
+ "original_guid": "c595327b-8a36-5dfb-b67b-c5bf8f79b3eb",
+ "original_source_version": "8.14.31",
+ "original_nexus": {
+  "mod": 16493,
+  "file": 68907,
+  "version": "19",
+  "addon_sha256": "9bf01912e2693024961ab98b9c2fa9f48980366de7587f4be5a7efba7882e7d8"
+ },
+ "replaces_cffi_candidate_guid": "e47d2994-e91e-5461-8325-98a23d5518b8",
+ "original_options_preserved": true,
+ "source": "native-work/diverkit-luajit/diverkit.lua",
+ "source_sha256": "d3a74c51d149269548ce49b5020bea6fa76bd024f41427ae21a7338b26272d01",
+ "derived_from_cffi_runtime_sha256": "f5012ecf1961e6bd8cb07a91163c70a16d540f3cf554e9d6ed6a21bb623f4153",
+ "unport_adapter_only": {
+  "literals": 3555,
+  "numbers": 189319,
+  "changed": [
+   "build tag",
+   "compat51 require dropped"
+  ]
+ },
+ "changes_since_unport": {
+  "diff": "native-work/diverkit-luajit/changes-since-unport.diff",
+  "sha256": "a641c850addf722f1579b588b5d6df466ee91c29af75c59a0b0b45c7f6e24817",
+  "hunks": 131
+ },
+ "archive_sha256": "4c2659869af76cde885dd08f12385c86967229987efb223138300e0283235c11",
+ "archive_roundtrip_verified": true,
+ "luajit_compiles": true,
+ "offline_suites": [
+  {
+   "test": "native-work/diverkit-luajit/tests/runtime.lua",
+   "pass": true,
+   "checks": 18,
+   "names": [
+    "plain LuaJIT source: addon line first, no PORT51/cffi adapter or helper DLL",
+    "apply accepted (26088801 and 26251122 live; moved on 26568081, relinked on 26926980); title textures and thumbnail jobs stay off",
+    "complete schema4 JSON round trip",
+    "100 slots preserve hidden presets and all extended fields",
+    "legacy schema2 retains equipment and upgrades metadata",
+    "selective apply preserves unrelated character and vehicle fields",
+    "Armory overwrite preserves stratagems and booster",
+    "backup corruption refuses writes without discarding presets",
+    "native writes fail closed before binding or mutation",
+    "new stratagem IDs are remapped by stable name",
+    "randomizer preserves carried-slot and service restrictions",
+    "26926980 exclusion groups (bits 22-24) keep conflicting stratagems apart in random kits",
+    "new typed support items preserve conservative carried reservations",
+    "pointer click rearming ignores held entry and changed targets",
+    "all original lifecycle callbacks are scoped",
+    "all 153 actual current stratagem keys have explicit randomizer metadata",
+    "read_api reads, bounds and formats real LuaJIT cdata",
+    "LLL lifecycle: refused start leaves no globals and cleanup stays idempotent"
+   ],
+   "vm": "LuaJIT 2.1.1795877850",
+   "native_calls": 0,
+   "game_writes": 0
+  },
+  {
+   "test": "native-work/diverkit-luajit/tests/cold_pages.lua",
+   "image": "<porting workspace>/builds/27243501/capture/game-6b1875f4.merged.bin",
+   "pass": true,
+   "checks": 10,
+   "names": [
+    "every window resident: resolves through the verified windows only",
+    "armory_preview_refresh not run yet: resolves, defers only that window",
+    "readers keep working while the window stays unreadable; only its function refuses",
+    "a function whose code page is not executable yet is refused alone",
+    "a function vouched for only by unrun code is refused alone",
+    "once the game runs it the window is checked like the rest",
+    "a changed resident window still fails by name, never on unreadable pages",
+    "optional windows placed: vehicle skins and slot switching on; a missing one turns only its feature off",
+    "vehicle skins on 8.0.0: new catalog layout, roots first through the per-category setter",
+    "weapon-mod slot switching gated on its window: off keeps the active configuration, placed switches"
+   ],
+   "cold_page": "game+147c000",
+   "native_calls": 0,
+   "game_writes": 0
+  },
+  {
+   "test": "native-work/diverkit-luajit/tests/loadout_screen.lua",
+   "image": "<porting workspace>/builds/27243501/capture/game-6b1875f4.merged.bin",
+   "pass": true,
+   "checks": 3,
+   "names": [
+    "no card lookup still uses an old base",
+    "mission loadout screen is recognised at owner+0x53b98",
+    "other screens and transitions stay hidden"
+   ],
+   "card_base": "owner+0x53b98",
+   "native_calls": 0,
+   "game_writes": 0
+  },
+  {
+   "test": "native-work/diverkit-luajit/tests/capture_resolve.lua",
+   "image": "<porting workspace>/builds/27243501/capture/game-6b1875f4.merged.bin",
+   "exe_image": "<porting workspace>/builds/27243501/capture/helldivers2-6b18354f.merged.bin",
+   "pass": true,
+   "checks": 8,
+   "names": [
+    "no build lock: another game.dll stamp resolves the same windows",
+    "the raw capture resolves through its own immutable windows",
+    "a cold window that warms with other displacements relocates in place; other fixed bytes still refuse",
+    "every native DiverKit calls resolves to its 27243501 RVA (26926980 map moved by the shift runs), vehicle_skins to the per-category setter",
+    ".rdata that moved resolves by content: stratagem names, icon colours",
+    "a preset saved on 26088801 is accepted and its stratagems remap by name",
+    "thumbnail probe (read-only) resolves over the capture; thumb_uv is optional with no place",
+    "title atlas query witness matches the exe capture at its gui+0x348 slot"
+   ],
+   "stamp": "0x6b1875f4",
+   "unreadable_pages": 29,
+   "native_calls": 0,
+   "game_writes": 0
+  },
+  {
+   "test": "native-work/diverkit-luajit/tests/transmog_compose.lua",
+   "transmog": "<arsenal library>/HD2-Transmog-Foundation-LuaJIT-26926980/ArmoryInterface/29541cbc088af816.lua",
+   "pass": true,
+   "checks": 6,
+   "names": [
+    "DiverKit passes the deployed Transmog adapter contract",
+    "a preset with another armor composes over a worn Transmog look",
+    "with armor excluded the worn look stays with the worn armor",
+    "the whole preset carries its own look",
+    "a preset saved without a look clears the worn one",
+    "a mismatched saved recipe is still refused"
+   ],
+   "transmog_metadata": "deployed package",
+   "native_calls": 0,
+   "game_writes": 0
+  },
+  {
+   "test": "native-work/diverkit-luajit/tests/review_regressions.lua",
+   "checks": 27,
+   "failures": [],
+   "game_writes": 0,
+   "names": [
+    "vehicle paint edits preserve saved Transmog recipes with the adapter absent",
+    "legacy paint upgrades preserve the saved recipe and disable newly inherited cosmetics",
+    "legacy cosmetic upgrades retain unrelated saved Transmog recipes",
+    "snapshot copies own their Transmog metadata",
+    "snapshot copies retain both absent metadata and an explicit cleared recipe",
+    "language changes refresh the open skin picker through the existing reader",
+    "a failed skin refresh keeps the existing usable catalog",
+    "an unchanged language does not reread the skin catalog",
+    "ordinary cosmetic language refresh still forwards the selected category",
+    "view signature: an unchanged frame reuses the last signature without encoding",
+    "view signature: prepare spreads the bulk encoding and gives the same signature",
+    "view signature: in-place edits of small view tables still change it",
+    "view signature: replaced icons/current are compared by content, presets again per revision",
+    "XInput: empty slots scanned at most once a second, a connected pad every frame (no engine pads)",
+    "XInput: no call at all while the engine reports no pad; scanned once the engine reports one",
+    "pointer: per frame only the foreground window and cursor are read; geometry every 250 ms",
+    "last played: an unloaded mode window waits instead of reporting changed evidence, then is checked once",
+    "perf log: sections and reads are reported per phase next to perf.tick",
+    "icons: the catalogue read is spread over frames with a per-frame read cap, same result",
+    "icons: the time share also ends a frame",
+    "frame plan: capture, readiness check, an icon slice and a GUI rebuild never share a frame",
+    "panel: the first build queues its triangle meshes; later frames draw them within the budget",
+    "panel: a rebuild measures only strings it has not measured; text is drawn in the rebuild frame",
+    "panel: the backing (fill, hatching, badge) is its own GUI, kept across rebuilds and made before the main GUI",
+    "panel: a rebuild on a frame that already ran a one-off waits (deferred), with no GUI calls",
+    "log lines are flushed once per update, not per line",
+    "tick: every one-off goes through the frame plan; no full icon read inside a frame"
+   ],
+   "native_calls": 0,
+   "pass": true
+  },
+  {
+   "test": "native-work/diverkit-luajit/tests/readiness.lua",
+   "transmog": "<arsenal library>/HD2-Transmog-Foundation-LuaJIT-26926980/ArmoryInterface/29541cbc088af816.lua",
+   "checks": 10,
+   "game_writes": 0,
+   "native_game_calls": 0,
+   "pass": true
+  },
+  {
+   "test": "native-work/diverkit-luajit/tests/weapon_initialization.lua",
+   "checks": 30,
+   "game_writes": 0,
+   "native_game_calls": 0,
+   "pass": true
+  },
+  {
+   "test": "native-work/diverkit-luajit/tests/stratagem_initialization.lua",
+   "image": "<porting workspace>/builds/27243501/capture/game-6b1875f4.merged.bin",
+   "checks": 21,
+   "game_writes": 0,
+   "native_game_calls": 0,
+   "pass": true
+  }
+ ],
+ "review_fixes_r7": [
+  "copy_snapshot retains an independent Transmog recipe without its adapter",
+  "language refresh calls the existing vehicle skin catalog reader"
+ ],
+ "live_report_2026_10_30": {
+  "error": "mods/hd2transmog/armory:5705: Transmog preset armor differs",
+  "presets": "slots 1-3 stored consistently (each recipe matches its armor)",
+  "fix": "compose: the recipe moves with the armor (r6)"
+ },
+ "inherited_cffi_live_evidence": {
+  "runtime_sha256": "f5012ecf1961e6bd8cb07a91163c70a16d540f3cf554e9d6ed6a21bb623f4153",
+  "accepted_scopes": [
+   "all120 exact current native compatibility contracts under actual WinCFFI",
+   "25 native function binding constructions without game calls",
+   "10 immutable thumbnail contracts without jobs",
+   "current title getter plus immutable atlas query, equipped title only",
+   "full initialization and acknowledged repeated cleanup",
+   "exact archive closed normal frames, native apply guarded"
+  ]
+ },
+ "live_launch_2026_10_27": {
+  "lll": "mods/codex/loadouts loaded (patch_39)",
+  "error": "mods/codex/loadouts:716: Executable section unavailable",
+  "probe": {
+   "batch": 2346,
+   "read_only": true,
+   "compat_match": 119,
+   "reward_match": 10,
+   "unreadable": "weapon_mods_ui_select game+1881236 (page 1881000)",
+   "script": "native-work/diverkit-luajit/live/diverkit_cold_windows_probe.lua"
+  }
+ },
+ "live_launch_2026_10_28": {
+  "deferred_at_start": 53,
+  "armory_panel": "shown",
+  "loadout_panel": "never shown",
+  "cause": "cards at owner+0x53a78; 26088801 has them at owner+0x53ab8 (game+1307fea)"
+ },
+ "loadout_panel_live_accepted": true,
+ "native_apply_accepted": true,
+ "native_apply_live_validated": {
+  "pistol": {
+   "batch": 2366,
+   "ms": 290
+  },
+  "grenade": {
+   "ms": 285
+  },
+  "primary": {
+   "ms": 282,
+   "mod_payload": "saved_configuration"
+  },
+  "helmet+cape": {
+   "ms": 281
+  },
+  "stratagems": {
+   "ms": 275
+  },
+  "booster": {
+   "ms": 539,
+   "notification": "sent"
+  },
+  "title": {
+   "ms": 525
+  }
+ },
+ "native_apply_enabled_untested": [
+  "armor setter",
+  "player_card",
+  "body_type",
+  "victory_pose",
+  "voice_pack",
+  "vehicle_skins"
+ ],
+ "apply_dry_run": {
+  "batch": 2365,
+  "native_calls_during_planning": 0
+ },
+ "binding": "per function: bound once a code window that locates it is resident and matches and its page is executable; otherwise that one function refuses (armory_commit until the Armory has been opened)",
+ "thumbnail_jobs_enabled": false,
+ "title_texture_reads_enabled": false,
+ "archive_launch_accepted_26088801": true,
+ "r10_installed_session_accepted_26251122": true,
+ "live_accepted_26926980": false,
+ "full_live_accepted": false,
+ "off_on_26926980": {
+  "thumb_uv": "thumbnail jobs were already off"
+ },
+ "back_on_26926980_r13": {
+  "vehicle_skins": "the 26568081 batch setter has no successor; r13 calls the game's per-category setter game+0x72faa0 (bool (*)(void *, uint32_t category, uint32_t id), the one its own skin UI calls at game+0x1a267f8) roots first, then confirms session and profile; catalog layout items +0x18, count +0x20, 0x38-byte items (paint_catalog_items game+0x11cd81d). Off by itself (as in r12) if either window is missing.",
+  "weapon_mod_slot_switching": "weapon_mods_ui_select = game+0x1a40d06 (candidate 1): the old window reads the +0x479eb8 owner, which moved to +0x479ec8 in the same order as its twin (+0x4288c8 -> +0x4288d8), and the old twin bodies (26251122 capture) match candidate 1 and candidate 2 one to one (mov r9,r14 vs mov r8,r14). Off by itself if it does not match."
+ },
+ "perf_r14": {
+  "cause": "harness run 20261208-233550: deployment ticks max 16 ms, mean 1.15 ms, 7 over 8 ms; Lua profile: per-frame user32 cursor calls ~70% and empty-slot XInput polls ~12% of DiverKit samples; the panel signature re-encoded title icons + presets every second (~1 ms, ~512 KiB)",
+  "fix": "per frame GetForegroundWindow + GetCursorPos only; empty XInput slots once a second; unchanged view reuses its signature; readiness check and title icons staggered off the capture frame",
+  "log": "perf.sections (per-section ms + memory reads per tick), perf.timer=qpc",
+  "observer": "LastPlayed waits on its cold mode window (last_played.observer_waiting) instead of \"Deployment mode evidence changed\"; window bytes match the 26926980 image at game+0x570e62 (cmp dword [root+0xae30c],4; root global game+0x2ec4730)"
+ },
+ "perf_r15": {
+  "cause": "run 20261209-035825: one deployment tick 11.28 ms = icons read (1748 reads, 4.27 ms) + first panel build (6.88 ms) in one frame",
+  "fix": "IconJob (coroutine, <=300 reads or 1.5 ms per frame, first read while hidden); FramePlan (one of capture/session/icons/build per frame); first build queues triangle meshes (1.5 ms per frame); one log flush per update",
+  "log": "perf.sections build; title_icons.spread=<reads> reads over <frames> frames"
+ },
+ "behaviour_fix_26926980": "LastPlayed reads the mission-mode field the proof window compares with 4 (root+0xae30c; r11 read root+0xac21c, which no game code reads)",
+ "pending": [
+  "read-only prepare() on 26926980 (live/diverkit_resolve_readonly.lua): compat.resolution=current_immutable_windows, no compat.optional_missing, verify=true",
+  "read-only builds/26926980/maps/diverkit/probes/diverkit_r13_readonly.lua (the three r13 windows, the vehicle skin catalog layout, player/profile skin blocks)",
+  "first vehicle skin Apply and first weapon-mod slot switch on 26926980",
+  "the live reads in builds/26926980/maps/diverkit/live-reads.json (LastPlayed mode field, loadout widget offsets, profile skin count, Armory view-state modes)",
+  "first Apply from a fresh session: apply.weapon_initialization / apply.stratagem_initialization verified, apply.result=verified",
+  "live check of the untested groups above",
+  "thumbnail binding under the LuaJIT bridge (funcinfo gives the bridge, not the exe thunk)"
+ ]
+}

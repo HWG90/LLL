@@ -1,0 +1,206 @@
+{
+ "format": "Stingray patch archives",
+ "vm": "LuaJIT 2.1 (LLL LuaJIT boot), plain sources, no PORT51/cffi adapter",
+ "game_build": "26926980 (exe 0x6b06e80f, game.dll 0x6b071448)",
+ "archive_options_preserved": true,
+ "original_source": "HD2 Transmog Foundation 0.2.4 (Experimental) release package (tyrypyrking/HD2-Transmog v0.2.4)",
+ "original_guid": "46b51e90-d243-457a-ae92-8d7e6875c0ea",
+ "replaces_cffi_candidate_guid": "0458badd-e774-57a6-9935-079f9e31c989",
+ "guid": "b24b030a-0a81-5b94-91ed-93adb26158e3",
+ "option_archive_count": 11,
+ "files": [
+  {
+   "option_folder": "Addon",
+   "resource": "d42a76efa2beb2e3",
+   "original_source_sha256": "3e54bb6f3f6fe2070dcd2d6293ae60f3192a1fc0b48e38d827e69e91f386f6c3",
+   "source_sha256": "5d042eee9663e6c57a6a6173c28a2261b9f004f4c833cf29ca4299850af4bee8",
+   "source": "native-work/transmog-port",
+   "archive_sha256": "11defbb3cb70a915f2b0ec5b3b15cd2e88a3895996b39255904672583e94a517",
+   "archive_roundtrip_verified": true,
+   "luajit_compiles": true
+  },
+  {
+   "option_folder": "ArmoryInterface",
+   "resource": "29541cbc088af816",
+   "original_source_sha256": "1a5ce3eb501baeb1964bc398e873806c9a16b56ec3b562a1d51609b31d65e45e",
+   "source_sha256": "347dcadabd48db1addbedb2e65b023f91b3847c9fe650cbc45d6199fd4944f7d",
+   "source": "native-work/transmog-port",
+   "archive_sha256": "a90dbad22798f181db789d1483dab755a5697566013d7fd1d056be3bf55a7b68",
+   "archive_roundtrip_verified": true,
+   "luajit_compiles": true
+  },
+  {
+   "option_folder": "ArmoryInterfaceOff",
+   "resource": "b06251b94f099b3d",
+   "original_source_sha256": "3332b1961c15707dd5503c8208026d9082256682f0a3decf371cf39817dc378a",
+   "source_sha256": "3332b1961c15707dd5503c8208026d9082256682f0a3decf371cf39817dc378a",
+   "source": "original",
+   "archive_sha256": "9a6edb7a90e1fe4389624ba02f0f93d5441b3584f1dcc9944beb8160537f7e79",
+   "archive_roundtrip_verified": true,
+   "luajit_compiles": true
+  },
+  {
+   "option_folder": "DeveloperTools",
+   "resource": "84f27fb19e2084df",
+   "original_source_sha256": "6e07c9228eb3255fffb2ef5b2de2304959b651daa0f1862b0e98ab95638a9692",
+   "source_sha256": "6e07c9228eb3255fffb2ef5b2de2304959b651daa0f1862b0e98ab95638a9692",
+   "source": "original",
+   "archive_sha256": "4d6cdd2d1006f879b7dd3914bd23a7bafb423b870a297871bdc0c30ac2547233",
+   "archive_roundtrip_verified": true,
+   "luajit_compiles": true
+  },
+  {
+   "option_folder": "DeveloperToolsOff",
+   "resource": "5056771a37cf4558",
+   "original_source_sha256": "3332b1961c15707dd5503c8208026d9082256682f0a3decf371cf39817dc378a",
+   "source_sha256": "3332b1961c15707dd5503c8208026d9082256682f0a3decf371cf39817dc378a",
+   "source": "original",
+   "archive_sha256": "c9eb27b2bce426a4142bab2cfe0b179f075f2661666f1b21e5f151e047e11cf5",
+   "archive_roundtrip_verified": true,
+   "luajit_compiles": true
+  },
+  {
+   "option_folder": "HelmetOff",
+   "resource": "93ccc0a4a92fe32f",
+   "original_source_sha256": "3332b1961c15707dd5503c8208026d9082256682f0a3decf371cf39817dc378a",
+   "source_sha256": "3332b1961c15707dd5503c8208026d9082256682f0a3decf371cf39817dc378a",
+   "source": "original",
+   "archive_sha256": "0721da901d2d0c6b0bb601b0c83ecfcd50fd862851fc013c1c8a489f2853d06d",
+   "archive_roundtrip_verified": true,
+   "luajit_compiles": true
+  },
+  {
+   "option_folder": "HelmetOn",
+   "resource": "93ccc0a4a92fe32f",
+   "original_source_sha256": "df597d1ebbbf5255ef2c6d327f154359710fd36ce728e637379d0f15adc2c353",
+   "source_sha256": "df597d1ebbbf5255ef2c6d327f154359710fd36ce728e637379d0f15adc2c353",
+   "source": "original",
+   "archive_sha256": "e43e28abf59245b13cd84a323a826387171db57897c0d8500077a196be22eea4",
+   "archive_roundtrip_verified": true,
+   "luajit_compiles": true
+  },
+  {
+   "option_folder": "IndependentStats",
+   "resource": "b66277dcb748a633",
+   "original_source_sha256": "3332b1961c15707dd5503c8208026d9082256682f0a3decf371cf39817dc378a",
+   "source_sha256": "3332b1961c15707dd5503c8208026d9082256682f0a3decf371cf39817dc378a",
+   "source": "original",
+   "archive_sha256": "14aebe81813ccfb31fdca2f14ee114f653a1b6726e4cc4cc1480f72e1b92124d",
+   "archive_roundtrip_verified": true,
+   "luajit_compiles": true
+  },
+  {
+   "option_folder": "LookStats",
+   "resource": "b66277dcb748a633",
+   "original_source_sha256": "df597d1ebbbf5255ef2c6d327f154359710fd36ce728e637379d0f15adc2c353",
+   "source_sha256": "df597d1ebbbf5255ef2c6d327f154359710fd36ce728e637379d0f15adc2c353",
+   "source": "original",
+   "archive_sha256": "9e1df491ca06618c4af2478b111f87944ac260b39cbb65b59a37ce2f10deba2d",
+   "archive_roundtrip_verified": true,
+   "luajit_compiles": true
+  },
+  {
+   "option_folder": "PassiveIconsOff",
+   "resource": "f45f75e9e1e9a499",
+   "original_source_sha256": "3332b1961c15707dd5503c8208026d9082256682f0a3decf371cf39817dc378a",
+   "source_sha256": "3332b1961c15707dd5503c8208026d9082256682f0a3decf371cf39817dc378a",
+   "source": "original",
+   "archive_sha256": "cbd1c443fb5d2c10b97237182406d4dcf569137de066bca97e788343a985ec13",
+   "archive_roundtrip_verified": true,
+   "luajit_compiles": true
+  },
+  {
+   "option_folder": "PassiveIconsOn",
+   "resource": "f45f75e9e1e9a499",
+   "original_source_sha256": "df597d1ebbbf5255ef2c6d327f154359710fd36ce728e637379d0f15adc2c353",
+   "source_sha256": "df597d1ebbbf5255ef2c6d327f154359710fd36ce728e637379d0f15adc2c353",
+   "source": "original",
+   "archive_sha256": "bc7892f7c687401310700874b04b4b5d6cd07154968a00c940520cb5bdbf234b",
+   "archive_roundtrip_verified": true,
+   "luajit_compiles": true
+  }
+ ],
+ "cold_page_fixture": {
+  "test": "native-work/transmog-luajit/tests/cold_pages.lua",
+  "pass": true,
+  "checks": 285,
+  "reads": 296809,
+  "failed_reads": 119555,
+  "not_captured_pages": 3819,
+  "not_captured": [
+   "create_render_target_binding",
+   "create_render_target_entry"
+  ],
+  "images": {
+   "game": "<porting workspace>/builds/26926980/runtime/images/game-26926980.dll",
+   "text_overlay": "-",
+   "exe": "<porting workspace>/builds/26926980/runtime/images/exe-26926980.bin",
+   "sha256": {
+    "game": "6d332f282d4bcc4b9573f770b3d196de2975abb83379f0ae411ccb7ee8749b4c",
+    "exe": "d6833c90de3b83aee574641e136eb7511cd9a02f2c91b3a85a7b6c4bef5602f1"
+   }
+  }
+ },
+ "unnamed_armor_fixture": {
+  "test": "native-work/transmog-luajit/tests/presentation_unknown.lua",
+  "pass": true,
+  "checks": 11
+ },
+ "mapped_code_fixture": {
+  "test": "native-work/transmog-luajit/tests/process_mapped.lua",
+  "pass": true,
+  "checks": 9
+ },
+ "late_warm_fixture": {
+  "test": "native-work/transmog-luajit/tests/late_warm.lua",
+  "build": "27243501",
+  "moved": 23,
+  "cold_at_search": 23,
+  "found_later": 23,
+  "adopted_reports": 23,
+  "bad": []
+ },
+ "archive_launch_accepted": false,
+ "full_feature_live_accepted": false,
+ "replaces_luajit_guid": "270970a5-0dd5-5b42-a187-a72fc8686e45",
+ "port": {
+  "from": "26568081",
+  "maps": "<porting workspace>/builds/26926980/maps/transmog",
+  "map": "transmog-26926980.map.json",
+  "rewrite": "apply_26926980.py",
+  "map_sha256": "d89d02bcdec9ab8f4d074a13a0fb5f1fad5a207a89720ad81463dd3e6e117037",
+  "rows": 106
+ },
+ "native_code_addresses_verified": "offline: every witness against the merged live capture except create_render_target_binding, create_render_target_entry (their page is not in the capture: placed by other evidence, bytes predicted); live read pending",
+ "history_26568081": {
+  "live_symbol_probe": {
+   "batch": 2325,
+   "read_only": true,
+   "staged_symbols": 42,
+   "match": 40,
+   "unreadable_cold": 2,
+   "log": "native-work/transmog-luajit/live/transmog_symbols_probe.decoded.txt"
+  },
+  "live_bridge_run": {
+   "logs": "native-work/transmog-luajit/live/run3-HD2Transmog.log",
+   "contract": "extras 19/19, packages 3/3, previews 16/16, render 8/8, model 8/8 once loaded",
+   "variants_created": 2,
+   "variant_equipped": "native_armor_and_passive_cache_verified",
+   "clean_disable": true
+  },
+  "pod_join_fix": {
+   "watch": "LLtM tm_join_watch (read-only): join at slot 2, 114 -> 117 list items with variants",
+   "cause": "HD2Transmog.log 2026-10-29 04:29: grid waited on cold selection until the ship Armory ran"
+  }
+ },
+ "pending": [
+  "live read of the remapped exe witnesses and game.dll re-derived witnesses (port README)",
+  "fresh game launch with this package deployed through Arsenal: game-contract.txt all capabilities pass",
+  "Armory: catalogue ready (catalog-observed.txt rewritten with pe_timestamp 1795626056), variants, Apply",
+  "fresh launch straight into a mission-in-progress join: variants in the pod, Apply, worn variant"
+ ],
+ "self_heal": {
+  "label": "heal.1",
+  "rule": "ByteProof locator: in place, a proven neighbour delta, or the only exact (then masked) match within 0x1000; unread window = cold, never a guess"
+ }
+}

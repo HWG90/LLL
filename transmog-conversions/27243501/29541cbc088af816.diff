@@ -1,0 +1,1197 @@
+--- 0.2.4/ArmoryInterface/29541cbc088af816.lua
++++ 27243501/ArmoryInterface/29541cbc088af816.lua
+@@ -47,6 +47,7 @@
+ local ClothingCatalog = HD2TM_CORE.ClothingCatalog
+ local RespawnRestore = HD2TM_CORE.RespawnRestore
+ local GameDecode = HD2TM_CORE.GameDecode
++local GameContract = HD2TM_CORE.GameContract
+ local ArmorRefresh = HD2TM_CORE.ArmorRefresh
+ local CreatorController = (function()
+ -- Pure, owned-choice creator navigation. No native calls or cursor emulation.
+@@ -751,14 +752,23 @@
+ 
+ end)()
+ local ArmorStatSemantics = (function()
+--- Generated address-free semantic recipes; no callable/data RVA fallback.
++-- Current address-free coefficient gather: explicit count/record role swap,
++-- piece indexes use112 bytes; all other operations/branches/fields identical.
++-- Exact arithmetic recipes plus a complete current UI function witness.
++-- The witness selects a function; every helper/data target is still derived.
+ -- fullmix-debug-native-armor.txt SHA256 78ebd0379368682b9ab880ad3fdcf6d14dd02c1a5c39fce16de89c605b77dd56
+ -- native-stats-011d9203.txt SHA256 e98aaab1dd2d650d914df5a16d7b77c3627361c99db1d89f9a9738034e0980ac
+ -- native-stats-011d9472.txt SHA256 0dbd9f9bcea7654f0dad69717d9ffdf4db869d2ecee908cbbd5a68b35da944d1
+ -- ui-proof-01915f36.txt SHA256 2690463d64b979f8658f2c8ea90285da3ec53d511de1a73699f563460fcba5ca
+ -- ui-proof-020bbb78.txt SHA256 8aa8284ec87d07ca5a333ea5d70bf730887c7101f24abcb03eb8b0b613cbc506
+ -- ui-rounding-leaf.txt SHA256 b48fe51b81e136ae17baedccee40bd41aa09401baace8a0d5e87a2878b606116
++-- 26926980 (Update 8.0.0): `ui` and `rounding` are read from that build's
++-- capture (game.dll 6d332f28...): the same arithmetic in other registers,
++-- the first stat's record tested for null, and the shown number rounded in
++-- the function itself (half added or taken by sign, then truncated) where
++-- the runtime's round() was called. The files above are the older builds'.
+ return {
++["current_native_witness"]={first=26562100,label=26562342,last=26563812,build="26926980",hex="4889bc24180200004c89a424d00100004c89b424c80100004c89bc24c00100000f29b424b00100000f29bc24a0010000440f29842490010000440f298c2480010000440f29942470010000440f299c2460010000440f29a42450010000440f29ac2440010000440f29b42430010000440f29bc2420010000e89f00f7fef3440f10052a81a900448be08b43284c8bfb450f57c983f8010f85c7010000493bdd750d448bc2488d54242ce81e0ef7fec745f00000c842c745f40000c842c745f80000c842c745e00000c842c745e40000c842c745e80000c84233c048894500894508488d8ec0160000c7860863000003000000bac143b781e810a2b0ff488d8e78190000baeb0c2d5ce8ffa1b0ff488d8e301c0000ba3b89fb10e8eea1b0fff3440f101d4579a900488dbe78530000f3440f1025957fa9004c8dbea0210000f3440f102df17aa9004881c6c0520000f3440f10352589a9004533e4f3440f1015717da900c74424300000803fc74424340000803ff2440f107c24304889742420c744242800000000c74424380000803fc7442440b2b1313fc7442444b2b1313fc7442448b2b1313fc7442450b2b1313fc7442454b2b1313fc7442458b2b1313f0f1f4000660f1f840000000000410f28c8488d8e00c4ffffe8e06bb1ff488bcee8d86bb1ff8b442438488d542470488bce89442478f2440f117c2470e87c67b1fff20f10442440488d55808b442448488d8e00c4fffff20f114580894588e85a67b1ffba3cb35272488bcee8dda0b0fff3420f104c2500410f2fc9448b742458f20f107c24500f86e7010000410f28fbc745a8e7e6e63e448b75a8410f14fce9e801000085c0752c493bdd751f448bc2488d54242ce83310f7fe418b7d008b188bcbe806c485ff4c8bf8eb0c8b1b418b7d00eb0433db33ff41837d2802c745f00000c842c745f40000c842c745f80000c842c745e00000c842c745e40000c842c745e80000c8420f840cfefffff30f1035c488a900488d75f0f30f102d4086a9004533f6660f1f84000000000033c9458bce458bc48bd3e881b985ff0f28e04585f675294d85ff7415418b4f1c41b8473baeaf0f28c8e8d2c985ff0f28e0f3410f5ce0f30f59e6f30f5826eb12f30f100e4183fe02741bf30f59e5f30f59e1f30f112641ffc64883c6044183fe03729deb1af3410f5ce0410f28c1f30f5cc4f3410f58c0f30f59c1f30f11064c8b74246833f633db0f1f84000000000033c9448bce458bc48bd7e8f1b885ff0f28e085f67529418b4d1c41b8473baeaf0f28c8e848c985fff3410f5cc0f30f59c6f30f58441de0f30f11441de0eb3a83fe027520f3410f5ce0410f28c1f30f5cc4f3410f58c0f30f59441de0f30f11441de0eb1583fe017510f30f59e5f30f59641de0f30f11641de0f30f104c1df0f30f10441de04d3bf57506f30f5cc1eb07f30f5cc80f28c1f30f11441d00ffc64883c30483fe030f8254ffffff488b742460e9affcffff440f2fc97617410f28f8c745b8c9c8483e448b75b8410f14fd440f2fc98b542428410f97c1488b4c2460410f2fc9410f97c0e853e3ffff488d45e04c396c24687404488d45f04903c4f30f10300f28c6f3410f5ec6e8d8ea7a00f3480f2cf033db3bf3760ff20f117dd0488d45d0448975d8eb19c745c0cdcccc3e488d45c0c745c4cdcccc3ec745c8cdcccc3ef20f1000488d55908b4008498bcff20f114590894598e8a264b1ff410f28c8498bcfe8d668b1ff498bcfe8ce68b1ffffc34981c71801000083fb0a7297410f2ff17207f3410f58f2eb05f3410f5cf2f30f2cde83fb637e14488b742420baa724aa2b488bcee8e39db0ffeb7b4533c0488d4f58bada7d7c6441b91030000083fb097f0641b920300000e84f81b0ff84c074508b178bc283c80289073bc27443f7d223d081e2ff2fffff7411488b4f284885c9740841b001e871a1b1ff8b8f48ffffff8bc1c1e802a801751783c904898f48ffffff488b4f384885c97405e84bafb1ff488b742420488d4f584533c9448bc3ba357b2aabe8e280b0ff84c074508b178bc283c80289073bc27443f7d223d081e2ff2fffff7411488b4f284885c9740841b001e804a1b1ff8b8f48ffffff8bc1c1e802a801751783c904898f48ffffff488b4f384885c97405e8deaeb1ff8b4424284881c6b8020000ffc048897424204983c404894424284881c7b802000083f8030f8294fbffff440f28bc2420010000440f28b42430010000440f28ac2440010000440f28a42450010000440f289c2460010000440f28942470010000440f288c2480010000440f288424900100000f28bc24a00100000f28b424b00100004c8bbc24c00100004c8bb424c80100004c8ba424d0010000488bbc2418020000"},
+ ["ui"]={
+ "cmp dword [r13+0x28], +0x02",
+ "mov dword [rbp-0x10], initial_float",
+@@ -768,94 +778,94 @@
+ "mov dword [rbp-0x1c], initial_float",
+ "mov dword [rbp-0x18], initial_float",
+ "jz outside:1",
+-"movss xmm7, [scalar:1]",
+-"lea r14, [rbp-0x10]",
+-"movss xmm6, [scalar:2]",
+-"mov esi, r12d",
++"movss xmm6, [scalar:1]",
++"lea rsi, [rbp-0x10]",
++"movss xmm5, [scalar:2]",
++"xor r14d, r14d",
+ "xor ecx, ecx",
+-"mov r9d, esi",
+-"mov r8d, r15d",
++"mov r9d, r14d",
++"mov r8d, r12d",
+ "mov edx, ebx",
+ "call call:1",
+-"movss xmm5, [r14]",
+ "movaps xmm4, xmm0",
+-"test esi, esi",
++"test r14d, r14d",
+ "jnz row:32",
+-"mov rax, [rsp+0x28]",
++"test r15, r15",
++"jz row:28",
++"mov ecx, [r15+0x1c]",
+ "mov r8d, 0xafae3b47",
+ "movaps xmm1, xmm0",
+-"mov ecx, [rax+0x1c]",
+ "call call:2",
+ "movaps xmm4, xmm0",
+ "subss xmm4, xmm8",
+-"mulss xmm4, xmm7",
+-"addss xmm4, xmm5",
+-"jmp row:36",
+-"cmp esi, +0x02",
+-"jz row:42",
+ "mulss xmm4, xmm6",
++"addss xmm4, [rsi]",
++"jmp row:37",
++"movss xmm1, [rsi]",
++"cmp r14d, +0x02",
++"jz row:43",
+ "mulss xmm4, xmm5",
+-"movss [r14], xmm4",
+-"inc esi",
+-"add r14, +0x04",
+-"cmp esi, +0x03",
++"mulss xmm4, xmm1",
++"movss [rsi], xmm4",
++"inc r14d",
++"add rsi, +0x04",
++"cmp r14d, +0x03",
+ "jb row:13",
+-"jmp row:48",
++"jmp row:49",
+ "subss xmm4, xmm8",
+ "movaps xmm0, xmm9",
+ "subss xmm0, xmm4",
+ "addss xmm0, xmm8",
+-"mulss xmm0, xmm5",
+-"movss [r14], xmm0",
+-"mov esi, r12d",
+-"mov rbx, r12",
+-"mov r12, [rsp+0x28]",
++"mulss xmm0, xmm1",
++"movss [rsi], xmm0",
++"mov r14, [rsp+0x68]",
++"xor esi, esi",
++"xor ebx, ebx",
+ "xor ecx, ecx",
+ "mov r9d, esi",
+-"mov r8d, r15d",
++"mov r8d, r12d",
+ "mov edx, edi",
+ "call call:1",
+ "movaps xmm4, xmm0",
+ "test esi, esi",
+-"jnz row:68",
++"jnz row:69",
+ "mov ecx, [r13+0x1c]",
+ "mov r8d, 0xafae3b47",
+ "movaps xmm1, xmm0",
+ "call call:2",
+ "subss xmm0, xmm8",
+-"mulss xmm0, xmm7",
++"mulss xmm0, xmm6",
+ "addss xmm0, [rbp+rbx-0x20]",
+ "movss [rbp+rbx-0x20], xmm0",
+-"jmp row:82",
++"jmp row:83",
+ "cmp esi, +0x02",
+-"jnz row:77",
++"jnz row:78",
+ "subss xmm4, xmm8",
+ "movaps xmm0, xmm9",
+ "subss xmm0, xmm4",
+ "addss xmm0, xmm8",
+ "mulss xmm0, [rbp+rbx-0x20]",
+ "movss [rbp+rbx-0x20], xmm0",
+-"jmp row:82",
++"jmp row:83",
+ "cmp esi, +0x01",
+-"jnz row:82",
+-"mulss xmm4, xmm6",
++"jnz row:83",
++"mulss xmm4, xmm5",
+ "mulss xmm4, [rbp+rbx-0x20]",
+ "movss [rbp+rbx-0x20], xmm4",
+ "movss xmm1, [rbp+rbx-0x10]",
+ "movss xmm0, [rbp+rbx-0x20]",
+-"cmp r12, r13",
+-"jnz row:88",
++"cmp r14, r13",
++"jnz row:89",
+ "subss xmm0, xmm1",
+-"jmp row:90",
++"jmp row:91",
+ "subss xmm1, xmm0",
+ "movaps xmm0, xmm1",
+ "movss [rbp+rbx+0x0], xmm0",
+ "inc esi",
+ "add rbx, +0x04",
+ "cmp esi, +0x03",
+-"jb row:51",
+-"mov rsi, [rsp+0x68]",
+-"xor r12d, r12d",
++"jb row:52",
++"mov rsi, [rsp+0x60]",
+ "jmp outside:2"
+ },
+ ["coefficient"]={
+@@ -872,20 +882,20 @@
+ "mov [r11-0x20], r14",
+ "mov [r11-0x28], r15",
+ "mov r15, [catalog]",
+-"mov ebp, [r15+0x8]",
+-"test ebp, ebp",
++"mov r14d, [r15+0x8]",
++"test r14d, r14d",
+ "jz row:92",
+ "mov r9, [r15]",
+ "mov rax, [r9+r10*8]",
+ "cmp [rax], ecx",
+ "jz row:27",
+ "inc r10d",
+-"cmp r10d, ebp",
++"cmp r10d, r14d",
+ "jb row:18",
+ "xorps xmm2, xmm2",
+ "xorps xmm1, xmm1",
+ "jmp row:96",
+-"mov r14, rax",
++"mov rbp, rax",
+ "test rax, rax",
+ "jz row:92",
+ "mov esi, [rax+0x38]",
+@@ -895,7 +905,7 @@
+ "jz row:92",
+ "cmp r8d, +0x1e",
+ "jnb row:61",
+-"mov r11, [r14+0x30]",
++"mov r11, [rbp+0x30]",
+ "lea r10, [rdi+rdi*2]",
+ "mov eax, [r11+r10*8]",
+ "cmp eax, r12d",
+@@ -908,9 +918,9 @@
+ "jz row:58",
+ "cmp r8d, +0x1e",
+ "jnb row:58",
+-"lea rcx, [r9+r9*2]",
++"mov eax, r9d",
+ "inc r9d",
+-"shl rcx, 0x05",
++"imul rcx, rax, +0x70",
+ "add rcx, [r11+r10*8+0x8]",
+ "mov [rsp+r8*8], rcx",
+ "inc r8d",
+@@ -952,7 +962,7 @@
+ "jmp row:96",
+ "xorps xmm2, xmm2",
+ "xorps xmm1, xmm1",
+-"test ebp, ebp",
++"test r14d, r14d",
+ "jz row:173",
+ "mov r9, [r15]",
+ "xor ecx, ecx",
+@@ -960,7 +970,7 @@
+ "cmp [rax], edx",
+ "jz row:105",
+ "inc ecx",
+-"cmp ecx, ebp",
++"cmp ecx, r14d",
+ "jb row:98",
+ "jmp row:173",
+ "mov rsi, rax",
+@@ -986,9 +996,9 @@
+ "jz row:136",
+ "cmp edx, +0x1e",
+ "jnb row:136",
+-"lea rcx, [r8+r8*2]",
++"mov eax, r8d",
+ "inc r8d",
+-"shl rcx, 0x05",
++"imul rcx, rax, +0x70",
+ "add rcx, [r10+r9*8+0x8]",
+ "mov [rsp+rdx*8], rcx",
+ "inc edx",
+@@ -1097,89 +1107,12 @@
+ "ret"
+ },
+ ["rounding"]={
+-"movss [rsp+0x8], xmm0",
+-"sub rsp, +0x28",
+-"mov edx, 0x1",
+-"lea rcx, [rsp+0x30]",
+-"call call:1",
+-"movsx ecx, ax",
+-"dec ecx",
+-"cmp ecx, +0x01",
+-"jbe row:23",
+-"xor edx, edx",
+-"lea rcx, [rsp+0x30]",
+-"call call:1",
+-"test ax, ax",
+-"jz row:23",
+-"movss xmm0, [rsp+0x30]",
+-"mov eax, 0x8000",
+-"test [rsp+0x32], ax",
+-"jz row:21",
+-"addss xmm0, [scalar:1]",
+-"jmp row:24",
+-"addss xmm0, [scalar:2]",
+-"jmp row:24",
+-"movss xmm0, [rsp+0x30]",
+-"add rsp, +0x28",
+-"ret"
+-},
+-["truncation"]={
+-"mov eax, 0xff",
+-"mov r8, rcx",
+-"movzx ecx, word [rcx+0x2]",
+-"movzx r11d, dx",
+-"movzx r10d, cx",
+-"shr r10w, 0x07",
+-"and r10w, ax",
+-"cmp r10w, ax",
+-"jnz row:18",
+-"test cl, 0x7f",
+-"jnz row:16",
+-"xor edx, edx",
+-"lea eax, [rdx+0x1]",
+-"cmp [r8], dx",
+-"jz row:56",
+-"mov eax, 0x2",
+-"ret",
+-"xor edx, edx",
+-"test ecx, 0xffff7fff",
+-"jnz row:23",
+-"cmp [r8], dx",
+-"jz row:28",
+-"mov r9d, 0x96",
+-"sub r9w, r10w",
+-"sub r9w, r11w",
+-"test r9w, r9w",
+-"jg row:30",
+-"movzx eax, dx",
+-"ret",
+-"mov eax, 0x18",
+-"cmp ax, r9w",
+-"jg row:39",
+-"mov eax, 0x8000",
+-"mov [r8], dx",
+-"and cx, ax",
+-"mov [r8+0x2], cx",
+-"or eax, -0x01",
+-"ret",
+-"movsx rax, r9w",
+-"lea rcx, [image_base]",
+-"and eax, +0x0f",
+-"sar r9w, 0x04",
+-"movzx r10d, word [rcx+rax*2+low_masks]",
+-"movsx rax, r9w",
+-"mov rcx, [rcx+rax*8+word_indices]",
+-"movzx eax, word [r8+rcx*2]",
+-"and r10w, ax",
+-"xor ax, r10w",
+-"mov [r8+rcx*2], ax",
+-"cmp dx, r9w",
+-"jge row:54",
+-"or r10w, [r8]",
+-"mov [r8], dx",
+-"neg r10w",
+-"sbb ax, ax",
+-"ret"
++"comiss xmm6, xmm9",
++"jb row:5",
++"addss xmm6, xmm10",
++"jmp row:6",
++"subss xmm6, xmm10",
++"cvttss2si ebx, xmm6"
+ },
+ }
+ 
+@@ -1187,7 +1120,19 @@
+ local ArmorStatResolver = (function()
+ -- Optional read-only, current-image Armor-card formula capability.
+ -- Labels discover the UI; validated relative calls discover its helpers.
+--- PE timestamps are provenance only. No game calls, writes or RVA fallback.
++-- PE timestamps are provenance only. A qualified full native function plus
++-- registered metadata selects the current candidate. No game calls or writes.
++-- Private stock-Lua51 relay preserves bounded validation yields under protection.
++local function yieldable_pcall(fn,...)
++ local function pack(...)return {n=select('#',...),...}end
++ local worker=coroutine.create(fn)
++ local args=pack(...)
++ while true do
++  local result=pack(coroutine.resume(worker,unpack(args,1,args.n)))
++  if not result[1]or coroutine.status(worker)=='dead'then return unpack(result,1,result.n)end
++  args=pack(coroutine.yield(unpack(result,2,result.n)))
++ end
++end
+ local M={}
+ local decoder=GameDecode or error('module is not bundled: src.game.decode')
+ local recipes=ArmorStatSemantics or error('module is not bundled: src.game.armor_stat_semantics')
+@@ -1321,22 +1266,6 @@
+      result.coefficients[number]={scalar(at),scalar(at+4),scalar(at+8)}
+      op=op:gsub('%['..reg..'%+'..index..'%*4%+0x%x+%]','['..reg..'+'..index..'*4+'..label..']')
+     end
+-   elseif kind=='truncation'then
+-    local at=op:match('^movzx r10d, word %[rcx%+rax%*2%+0x(%x+)%]$')
+-    if at then
+-     assert(image_bases.rcx,'truncation image base unavailable');at=tonumber(at,16)
+-     assert(contains(at,32,'constant'),'truncation masks are not read-only data')
+-     local raw=observed(at,32);for j=0,15 do assert(u16(raw,j*2)==2^j-1,'changed truncation masks')end
+-     result.masks_verified=true;op='movzx r10d, word [rcx+rax*2+low_masks]'
+-    end
+-    at=op:match('^mov rcx, %[rcx%+rax%*8%+0x(%x+)%]$')
+-    if at then
+-     assert(image_bases.rcx,'truncation image base unavailable');at=tonumber(at,16)
+-     assert(contains(at,16,'constant'),'truncation indices are not read-only data')
+-     local raw=observed(at,16)
+-     assert(u32(raw,0)==0 and u32(raw,4)==0 and u32(raw,8)==1 and u32(raw,12)==0,'changed truncation word indices')
+-     result.indices_verified=true;op='mov rcx, [rcx+rax*8+word_indices]'
+-    end
+    elseif kind=='ui'then
+     local prefix,value=op:match('^(mov dword %[rbp%-0x%x+%], )0x(%x+)$')
+     if prefix and(prefix:find('-0x10]',1,true)or prefix:find('-0xc]',1,true)or prefix:find('-0x8]',1,true)
+@@ -1403,17 +1332,21 @@
+    assert(not label_call or label_call==target,'different stat label helpers');label_call=target
+    if j<2 then assert(rows[i+2].op:match('^lea rcx, %['),'stat label object sequence changed')end
+   end
+-  local one,zero,block,round_target
++  -- The shown number is rounded in the function itself: half is added to it
++  -- or taken from it by its sign, then it is truncated. The half is the one
++  -- constant the function loads into xmm10; the register is otherwise only
++  -- restored from the stack on the way out.
++  local one,zero,half,block,conversion
++  local steps=#recipes.rounding
+   for i,row in ipairs(rows)do
+    if i<anchor and row.op:match('^movss xmm8, %[rip')then assert(not one,'ambiguous stat identity scalar');one=scalar(relative(rows,i))end
+    if i<anchor and row.op=='xorps xmm9, xmm9'then zero=0 end
++   if row.op:match('^movss xmm10, %[rip')then assert(not half,'ambiguous stat rounding step');half=scalar(relative(rows,i))
++   elseif row.op:match('^%a+ xmm10, ')then assert(row.op:match('^movaps xmm10, %[rsp%+0x%x+%]$'),'stat rounding step is overwritten')end
+    if row.op==recipes.ui[1]then assert(not block,'ambiguous native stat calculation');block=i end
+-   if row.op=='cvttss2si ebx, xmm0'then
+-    local target=i>1 and direct(rows[i-1].op);assert(target,'stat rounding call unavailable')
+-    assert(not round_target or round_target==target,'ambiguous stat rounding target');round_target=target
+-   end
++   if row.op==recipes.rounding[steps]then assert(not conversion,'ambiguous stat conversion');conversion=i end
+   end
+-  assert(one==1 and zero==0 and block and round_target,'native stat identities/calculation unavailable')
++  assert(one==1 and zero==0 and half==0.5 and block and conversion and conversion>steps,'native stat identities/calculation unavailable')
+   local ui=normalize(slice(rows,block,#recipes.ui),'ui')
+   assert(#ui.calls==2 and ui.initial_value>0 and #ui.scalars==2 and ui.scalars[1]>0 and ui.scalars[2]>0,'native stat scales unavailable')
+   -- The calculation must return to the actual three-stat display prelude,
+@@ -1426,11 +1359,8 @@
+   local seen,by=reachable(rows,ui.external_targets[2]);local landing=by[ui.external_targets[2]]
+   while landing and rows[landing]and padding(rows[landing].op)do landing=landing+1 end
+   assert(landing==continuation,'native stat calculation bypasses the display continuation')
+-  local conversion=false
+-  for i,row in ipairs(rows)do
+-   if seen[i]and row.op=='cvttss2si ebx, xmm0'and i>1 and seen[i-1]and direct(rows[i-1].op)==round_target then conversion=true end
+-  end
+-  assert(conversion,'native stat continuation cannot reach its rounding/conversion')
++  for i=conversion-steps+1,conversion do assert(seen[i],'native stat continuation cannot reach its rounding/conversion')end
++  normalize(slice(rows,conversion-steps+1,steps),'rounding')
+   local coefficient_rows=code(ui.calls[1],1024);local core,counter,counter_zero,stack_base
+   for i,row in ipairs(coefficient_rows)do
+    if row.op==recipes.coefficient[1]then core=i;break end
+@@ -1442,12 +1372,8 @@
+   assert(core and core<=16 and counter==1 and counter_zero and stack_base,'coefficient gather initialization changed')
+   local coefficient=normalize(slice(coefficient_rows,core,#recipes.coefficient),'coefficient')
+   assert(#coefficient.coefficients==3,'three native coefficient tables required')
+-  local modifier=normalize(code(ui.calls[2],256),'modifier')
++  local modifier=normalize(slice(code(ui.calls[2],256),1,#recipes.modifier),'modifier')
+   assert(modifier.scalars[1]==1,'native passive multiplier identity changed')
+-  local rounding=normalize(code(round_target,128),'rounding')
+-  assert(#rounding.calls==1 and rounding.scalars[1]==-1 and rounding.scalars[2]==1,'native rounding sign steps changed')
+-  local truncation=normalize(code(rounding.calls[1],256),'truncation')
+-  assert(truncation.masks_verified and truncation.indices_verified,'native rounding lookup proof unavailable')
+   return {initial_value=ui.initial_value,armor_scale=ui.scalars[1],speed_scale=ui.scalars[2],one=one,zero=zero,
+    coefficients={armor_rating=coefficient.coefficients[3],speed=coefficient.coefficients[2],stamina_regen=coefficient.coefficients[1]},
+    rounding='nearest_ties_away',verified=true,evidence='current-image Armor label/arithmetic/table/rounding semantic proof'}
+@@ -1463,35 +1389,26 @@
+    sections[#sections+1]=section;if section.read and section.exec then executable=executable+section.len end
+   end
+   assert(executable>0 and executable<=134217728,'stat executable scan budget exceeded')
+-  pdata=image.exception.rva;local plen=image.exception.size
+-  if image.directories<Image.EXCEPTION_DIRECTORY+1 or(pdata==0 and plen==0)then
+-   assert(type(bridge.function_bounds)=='function','stat function metadata unavailable: PE directory absent and OS lookup unavailable')
+-   pdata=nil;report('armor_stats.function_metadata','registered_functions')
+-  else
+-   assert(plen>=12 and plen<=2400000 and plen%12==0 and contains(pdata,plen),'stat function metadata unavailable')
+-   pdata_count=plen/12
+-  end
+-  local candidates,seen={},{};local literal=packed(Catalog.stat_labels[1])
+-  for _,s in ipairs(sections)do if s.read and s.exec then
+-   local tail=''
+-   for offset=0,s.len-1,262144 do
+-    assert(bridge.verify(),'stat adapter proof changed during scan')
+-    local chunk=read(s.at+offset,math.min(262144,s.len-offset));scan_bytes=scan_bytes+#chunk
+-    local raw=tail..chunk;local origin=s.at+offset-#tail;local cursor=1
+-    while true do
+-     local hit=raw:find(literal,cursor,true);if not hit then break end
+-     if hit>1 and raw:byte(hit-1)==0xba then
+-      local at=origin+hit-2
+-      if not seen[at]then seen[at]=true;candidates[#candidates+1]=at;assert(#candidates<=32,'too many stat label candidates')end
+-     end
+-     cursor=hit+1
+-    end
+-    tail=raw:sub(-4);coroutine.yield()
+-   end
+-  end end
++  -- Current protected builds seal unrelated .text pages as PAGE_NOACCESS.
++  -- A complete independently qualified UI function selects the candidate;
++  -- all arithmetic, continuations, helper calls and tables are still proved.
++  local witness=recipes.current_native_witness
++  assert(type(witness)=='table'and type(witness.first)=='number'and type(witness.last)=='number'
++   and witness.first<witness.label and witness.label<witness.last and type(witness.hex)=='string',
++   'current native stat witness unavailable')
++  assert(type(bridge.function_bounds)=='function','current stat proof requires OS registered function metadata')
++  pdata=nil;report('armor_stats.function_metadata','registered_functions')
++  local first,last=fragment(witness.label)
++  assert(first==witness.first and last==witness.last,'current stat function envelope differs from the qualified witness')
++  local expected=(witness.hex:gsub('%x%x',function(v)return string.char(tonumber(v,16))end))
++  assert(#expected==last-first and contains(first,#expected,'code'),'current stat witness extent rejected')
++  local actual=observed(first,#expected);scan_bytes=#actual
++  assert(actual==expected,'current stat full-function witness changed')
++  assert(bridge.verify(),'stat adapter proof changed before semantic validation')
++  local candidates={witness.label}
+   local accepted,errors={},{}
+   for _,at in ipairs(candidates)do
+-   local ok,value=pcall(validate,at)
++   local ok,value=yieldable_pcall(validate,at)
+    if ok then accepted[#accepted+1]=value else errors[#errors+1]=tostring(value)end
+    coroutine.yield()
+   end
+@@ -1510,7 +1427,7 @@
+   end
+   self.result={contract=accepted[1],verify=verify,provenance={image_timestamp=self.image_timestamp,scan_bytes=scan_bytes,
+    label_candidates=#candidates,semantic_matches=#accepted,read_only=true,
+-   function_metadata=pdata and 'pe_directory'or 'registered_functions'}}
++   function_metadata='registered_functions',discovery='qualified_current_full_function',native_witness_build=witness.build,native_witness_first=witness.first,native_witness_last=witness.last}}
+   self.phase='ready';report('armor_stats.status','current_image_semantics_verified')
+  end
+  local worker=coroutine.create(run)
+@@ -2068,6 +1985,9 @@
+ -- No fixed native call addresses, unlock writes, or list insertion. Selected kit
+ -- identity is optional and requires the current category/offer mapping proof.
+ -- Code entry points are scanned and semantically checked in the current image.
++-- An optional proof that lay on code the game had not run yet is left out and
++-- named in `cold_parts`; NativeGridRenewal makes the grid again once the game
++-- may have run that code. A required one fails the grid as `cold`.
+ local M={}
+ local decoder=GameDecode or error('module is not bundled: src.game.decode')
+ local Layout=GameGridLayout or error('module is not bundled: src.game.grid_layout')
+@@ -2129,17 +2049,30 @@
+  assert(type(bridge)=='table'and type(bridge.read)=='function'and type(bridge.verify)=='function','verified UI bridge required')
+  assert(type(bridge.base)=='number'and type(bridge.manager_global)=='number'and type(bridge.menu_global)=='number','UI global proof required')
+  report=report or function()end
+- local self={phase='resolving'};local base=bridge.base
++ local self={phase='resolving',cold_parts={}};local base=bridge.base
+  local proofs,sections,targets={}, {}, {};local input_global,progression_global,thumbnail_global,commit_info;local deadline=0
++ local progression_conflict
++ -- Whether an optional part was left out because its code could not be read yet.
++ function self:cold(name)
++  for _,part in ipairs(self.cold_parts)do if part==name then return true end end
++  return false
++ end
+  local snapshots=setmetatable({}, {__mode='k'});local movement
+  local creator_actions,creator_bounds
+  local commit_snapshots=setmetatable({}, {__mode='k'});local commit_session,commit_session_key
++ -- What the cold parts wait for: `unread` the last evidence that could not be
++ -- read, `waits` those readings kept for a cold part, `cold_at` the code pages
++ -- the scan found unreadable, `absent` the optional patterns not found on what
++ -- it could read.
++ local unread;local waits,cold_at,absent={}, {}, {}
+  local function read(at,n)
+   if not(type(at)=='number'and type(n)=='number'and at%1==0 and n%1==0
+    and at>=65536 and at+n<140737488355328 and n>=1 and n<=262144)then
+    error(string.format('grid read bounds rejected: address=%s length=%s',tostring(at),tostring(n)))
+   end
+-  local raw=bridge.read(at,n);assert(type(raw)=='string'and #raw==n,'grid evidence unreadable');return raw
++  local raw=bridge.read(at,n)
++  if not(type(raw)=='string'and #raw==n)then unread={at=at,n=n};error('grid evidence unreadable')end
++  return raw
+  end
+  local function inside(rva,n,exec)
+   for _,section in ipairs(sections)do
+@@ -2147,6 +2080,66 @@
+   end
+   return false
+  end
++ -- A chunk of code to scan. The game keeps pages it has not run yet
++ -- unreadable; those are zeros here, so nothing is found on them, and a
++ -- function that lay on one is named as not loaded yet, for a later scan.
++ local PAGE=4096;local ZERO=string.rep('\0',PAGE)
++ local function code(at,n,again)
++  local raw=bridge.read(at,n);if type(raw)=='string'and #raw==n then return raw end
++  local parts,stop={},at+n
++  while at<stop do
++   local size=math.min(PAGE-at%PAGE,stop-at)
++   local page=bridge.read(at,size)
++   if type(page)~='string'or #page~=size then
++    page=size==PAGE and ZERO or ZERO:sub(1,size)
++    if not again then self.cold_pages=(self.cold_pages or 0)+1;cold_at[#cold_at+1]=at end
++   end
++   parts[#parts+1]=page;at=at+size
++  end
++  return table.concat(parts)
++ end
++ -- Whether a scan pattern is in these bytes.
++ local function holds(raw,p)
++  local start=1
++  while true do
++   local at=raw:find(p.anchor,start,true);if not at then return false end
++   local match=at+#p.bytes-1<=#raw
++   if match then for j=1,#p.bytes do if not p.ignore[j]and p.bytes:byte(j)~=raw:byte(at+j-1)then match=false;break end end end
++   if match then return true end
++   start=at+1
++  end
++ end
++ -- Whether code a cold part waits for can be read since the last asking: a
++ -- reading that failed, or a page the scan could not read that now holds the
++ -- pattern of a part it did not find. True once for each; the grid is then
++ -- made again (NativeGridRenewal). The game runs a picker's hover and detail
++ -- code when the player first points at a card, which may be long after the
++ -- picker opened. `budget` pages are tried per call, in turn.
++ local turn=0
++ function self:warmed(budget)
++  if self.phase~='ready'or #self.cold_parts==0 then return false end
++  for i=#waits,1,-1 do
++   local raw=bridge.read(waits[i].at,waits[i].n)
++   if type(raw)=='string'and #raw==waits[i].n then table.remove(waits,i);return true end
++  end
++  if #absent==0 then return false end
++  for _=1,math.min(budget or 64,#cold_at)do
++   if turn>=#cold_at then turn=0 end
++   turn=turn+1
++   local at=cold_at[turn]
++   if type(bridge.read(at,1))=='string'then
++    table.remove(cold_at,turn);turn=turn-1
++    local first=at-at%PAGE
++    local raw=code(first-PAGE,3*PAGE,true)
++    for i=#absent,1,-1 do
++     if holds(raw,absent[i])then table.remove(absent,i);return true end
++    end
++   end
++  end
++  return false
++ end
++ -- The address proven for a named target, or nil.
++ function self:target(name)return targets[name]end
+  -- Whether memory still holds bytes read earlier: compared in place when the
+  -- bridge can, with no string made of the reading.
+  local function same(at,bytes)
+@@ -2189,7 +2182,7 @@
+    assert(section.read,'unreadable code section');total=total+section.size;assert(total<=134217728,'grid scan budget exceeded')
+    local tail=''
+    for offset=0,section.size-1,262144 do
+-    local raw=tail..read(base+section.rva+offset,math.min(262144,section.size-offset))
++    local raw=tail..code(base+section.rva+offset,math.min(262144,section.size-offset))
+     local origin=section.rva+offset-#tail
+     for _,p in ipairs(patterns)do
+      local start,hits=1,0
+@@ -2212,10 +2205,19 @@
+   end end
+   assert(total>0,'no executable image section')
+   for _,p in ipairs(patterns)do
+-   if p.spec.optional and (not p.found or p.ambiguous)then report('grid.'..p.spec.name,'optional proof unavailable')
++   -- The ship Armory alone runs some of this code (selection, commit_source,
++   -- thumbnail): a player who joins a mission in progress never gets there.
++   -- What the code that can be read proves is a grid now.
++   if p.spec.optional and not p.found and self.cold_pages then
++    self.cold_parts[#self.cold_parts+1]=p.spec.name;absent[#absent+1]=p
++   elseif p.spec.optional and (not p.found or p.ambiguous)then report('grid.'..p.spec.name,'optional proof unavailable')
+    else
++   if not p.found and self.cold_pages then
++    self.cold=true
++    error('native grid function '..p.spec.name..' is not loaded yet ('..self.cold_pages..' code pages unread)',0)
++   end
+    assert(p.found,'native grid function unavailable: '..p.spec.name)
+-   local proof_count=#proofs
++   local proof_count=#proofs;unread=nil
+    local valid,reason=pcall(function()
+    assert(inside(p.found,p.spec.length,true),'grid function proof outside code')
+    local raw=read(base+p.found,p.spec.length)
+@@ -2299,7 +2301,14 @@
+      local stated=image.exception or{rva=0,size=0}
+      local table_rva,table_size=stated.rva,stated.size
+      local start,finish,bounds,registered
+-     if image.directories<Image.EXCEPTION_DIRECTORY+1 or(table_rva==0 and table_size==0)then
++     local direct=Symbols.DIRECTION
++     if direct and direction==direct.rva then
++      local expected=bytes(direct.bytes)
++      assert(#expected>0 and #expected<=4096 and inside(direction,#expected,true),'direction proof outside code')
++      assert(read(base+direction,#expected)==expected,'current direction reader code changed')
++      start,finish=direction,direction+#expected
++      bounds={rva=direction,bytes=expected}
++     elseif image.directories<Image.EXCEPTION_DIRECTORY+1 or(table_rva==0 and table_size==0)then
+       assert(type(bridge.function_bounds)=='function','menu unwind directory is absent and OS lookup unavailable')
+       local why;registered,why=bridge.function_bounds(direction)
+       assert(registered,why or 'registered menu function metadata unavailable')
+@@ -2358,7 +2367,12 @@
+     for _,op in ipairs(Expect.equip_input)do assert(has(rows,op),'native Equip input ABI differs: '..op)end
+     local sound
+     for i,row in ipairs(rows)do if row.op==Ops.equip_sound_argument then
+-     local call=rows[i+1]and rows[i+1].op:match('^call 0x(%x+)$')
++     -- The sound is played through the menu's played-sound set: the menu is
++     -- loaded before the argument and the set's place in it added after.
++     local sign,delta=rows[i-1].op:match('^mov rcx, %[rip([+-])0x(%x+)%]$')
++     assert(delta and base+row.rva+(sign=='-'and -1 or 1)*tonumber(delta,16)==bridge.menu_global
++      and rows[i+1]and rows[i+1].op==Ops.equip_sound_receiver,'native Equip audio receiver differs')
++     local call=rows[i+2]and rows[i+2].op:match('^call 0x(%x+)$')
+      assert(call and not sound,'native Equip audio edge ambiguous');sound=tonumber(call,16)
+     end end
+     assert(sound and inside(sound,Length.ui_sound,true),'native Equip audio unavailable')
+@@ -2379,9 +2393,9 @@
+     for _,op in ipairs(Expect.equipment_audio)do
+      assert(has(body,op),'native equipment audio category route differs: '..op)
+     end
+-    local getter,menu_slot,offers_slot
++    local getter,menu_slot,offers_slot,dispatched
+     for i,row in ipairs(body)do
+-     local sign,delta=row.op:match('^mov r9, %[rip([+-])0x(%x+)%]$')
++     local sign,delta=row.op:match('^mov rbx, %[rip([+-])0x(%x+)%]$')
+      if delta then menu_slot=base+body[i+1].rva+(sign=='-'and -1 or 1)*tonumber(delta,16)end
+      sign,delta=row.op:match('^mov rcx, %[rip([+-])0x(%x+)%]$')
+      if delta then
+@@ -2394,9 +2408,17 @@
+      local jump=row.op:match('^jmp 0x(%x+)$')
+      if jump then
+       local at=tonumber(jump,16)
+-      if at<entry or at>=entry+Length.equipment_audio then assert(base+at==targets.equip_sound,'equipment audio dispatcher differs')end
++      assert(at>=entry and at<entry+Length.equipment_audio,'equipment audio leaves its helper')
++     end
++     -- Every sound route joins at one call of the sound function proven
++     -- from the Equip press, with the menu's played-sound set as receiver.
++     if row.op==Ops.equip_sound_route then
++      local call=body[i+1]and body[i+1].op:match('^call 0x(%x+)$')
++      assert(call and not dispatched and base+tonumber(call,16)==targets.equip_sound,'equipment audio dispatcher differs')
++      dispatched=true
+      end
+     end
++    assert(dispatched,'equipment audio dispatcher unavailable')
+     assert(menu_slot==bridge.menu_global and offers_slot and getter and inside(getter,Length.item_category,true),
+      'equipment audio context/lookup unavailable')
+     local getter_raw=read(base+getter,Length.item_category);local ops=decoder.decode(getter_raw,getter,64)
+@@ -2476,6 +2498,7 @@
+      proofs[#proofs+1]={rva=setter,bytes=raw};return base+setter
+     end)
+     if feedback_ok then targets.equip_state=feedback end
++    unread=nil
+     local widgets_ok,widget_proof=pcall(function()
+      local stats,passive
+      for i,row in ipairs(detail_rows)do
+@@ -2506,7 +2529,14 @@
+     if widgets_ok then
+      targets.detail_stats=widget_proof.stats;targets.detail_passive=widget_proof.passive
+      for _,proof in ipairs(widget_proof.proofs)do proofs[#proofs+1]=proof end
+-    else report('grid.variant_widgets',tostring(widget_proof))end
++    else
++     -- Widget code the game has not run yet is waited for like any cold part.
++     if unread and tostring(widget_proof):find('unreadable',1,true)then
++      self.cold_parts[#self.cold_parts+1]='variant_widgets';waits[#waits+1]=unread
++     end
++     unread=nil
++     report('grid.variant_widgets',tostring(widget_proof))
++    end
+    elseif p.spec.name=='list_clear'then
+     for _,op in ipairs(Expect.list_clear)do
+      assert(has(rows,op),'native list clear contract differs: '..op)
+@@ -2585,6 +2615,8 @@
+      end
+     end
+     assert(count==1,'progression mapping ambiguous')
++    progression_conflict=bridge.progression_global~=nil and bridge.progression_global~=progression_global
++    assert(not progression_conflict,'progression global differs from the catalogue resolver\'s')
+     -- The preceding native branch must explicitly route category 1 here.
+     local first=math.max(4096,p.found-512);assert(inside(first,p.found-first,true),'selection branch outside code')
+     local prior=read(base+first,p.found-first);local anchor=bytes(Symbols.CATEGORY_BRANCH);local at,hits=1,0
+@@ -2648,14 +2680,32 @@
+    end
+    end)
+    if not valid then
++    local unreadable=tostring(reason):find('unreadable',1,true)~=nil
++    if unreadable and not p.spec.optional then
++     self.cold=true
++     error('grid function '..p.spec.name..' is not loaded yet: '..tostring(reason),0)
++    end
+     if not p.spec.optional then error(reason)end
+     while #proofs>proof_count do table.remove(proofs)end
+     targets[p.spec.name]=nil
+     if p.spec.name=='selection'then progression_global=nil elseif p.spec.name=='thumbnail'then thumbnail_global=nil elseif p.spec.name=='commit_source'then commit_info=nil end
++    if unreadable then
++     self.cold_parts[#self.cold_parts+1]=p.spec.name
++     if unread then waits[#waits+1]=unread end
++    end
+     report('grid.'..p.spec.name,tostring(reason))
+    else report('grid.'..p.spec.name,'semantic proof verified')end
+    end
+   end
++  -- The catalogue resolver proves the same progression global from code the
++  -- game runs at startup (progression_owned_layout pins the same offer count
++  -- and offer table). Either proof serves; two that differ serve neither.
++  local supplied=bridge.progression_global
++  if progression_global then report('grid.progression',supplied and 'selection and catalog'or'selection')
++  elseif supplied and not progression_conflict and inside(supplied-base,8,false)and not inside(supplied-base,8,true)then
++   progression_global=supplied;report('grid.progression','catalog')
++  else report('grid.progression','unavailable')end
++  if #self.cold_parts>0 then report('grid.cold_parts',table.concat(self.cold_parts,','))end
+   assert(code_current(),'grid code changed during resolution')
+   self.phase='ready';report('grid.bridge','resolved_current_image')
+  end
+@@ -3275,7 +3325,7 @@
+   bridge_out.append=function(t,entry)
+    assert(active==t and t.updating and not t.finished and owns(t),'presentation append lease changed')
+    local n=u32(read(t.grid+Grid.item_count,4),0);assert(n<Grid.item_capacity,'presentation item cap')
+-   local checkpoint=t.screen..':index='..n..':offer='..entry.offer_id..':kit='..entry.kit_id..':group='..entry.group_key
++   local checkpoint=t.screen..':index='..n..':offer='..entry.offer_id..':kit='..tostring(entry.kit_id)..':group='..entry.group_key
+    report('grid.list_append.begin',checkpoint)
+    calls.list_append(targets.list_append,t.grid,entry.offer_id,entry.group_key,entry.flag_a,entry.flag_b)
+    report('grid.list_append.returned',checkpoint);changed(t)
+@@ -4218,8 +4268,36 @@
+   end)
+   if not ok then return nil,tostring(result)end;return result
+  end
+- function self:commit_capabilities()
+-  return {commit_verified=self.phase=='ready'and commit_info~=nil and code_current(),cache_layout_verified=false}
++ -- The mission picker has its own category setters. Its players global is
++ -- also proven by the startup catalogue resolver, independently of the ship
++ -- Armory commit code. Keep both proofs strict when both are available.
++ local function deployment_commit_source(category)
++  local info=category==Category.armor and targets.deployment_commit or targets.player_commits and targets.player_commits[category]
++  assert(info,'Equipment category setter unavailable')
++  local players=commit_info and commit_info.players_global
++  local data=bridge.catalog_bridge
++  if data then
++   assert(type(data.verify)=='function'and data.verify()==true,'Equipment catalogue proof changed')
++   assert(data.armor_catalog==info.profile_global,'Equipment profile proof differs')
++   assert(not players or players==data.players,'Equipment players proofs differ')
++   players=data.players
++  end
++  assert(type(players)=='number'and inside(players-base,8,false)and not inside(players-base,8,true),
++   'Equipment players proof unavailable')
++  return info,players
++ end
++ function self:commit_capabilities(category,opts)
++  local ok,verified=pcall(function()
++   if not(self.phase=='ready'and code_current())then return false end
++   local ctx=context()
++   if ctx.payload then
++    if opts and opts.reconcile then return false end
++    deployment_commit_source(category or Category.armor)
++    return ctx.unchanged()
++   end
++   return commit_info~=nil and ctx.unchanged()
++  end)
++  return {commit_verified=ok and verified==true,cache_layout_verified=false}
+  end
+  -- `opts.reconcile` takes the snapshot for a profile reconcile (commit_worn):
+  -- an armor-category commit whose protected context masks all three equipment
+@@ -4230,7 +4308,7 @@
+  -- take its view through the helmet or cape catalog.
+  function self:commit_snapshot(catalog_result,opts)
+   local ok,result=pcall(function()
+-   assert(self.phase=='ready'and commit_info and code_current(),'native Armory commit proof unavailable')
++   assert(self.phase=='ready'and code_current(),'native equipment commit proof unavailable')
+    local view,why=self:snapshot(opts and opts.view or catalog_result);assert(view,why)
+    assert(view.native_view_mode==View.single and view.identity_mapping_verified,'verified native Armor context required')
+    local category=catalog_result.category or 0
+@@ -4247,15 +4325,20 @@
+    if ctx.payload then
+     assert(not reconcile,'profile reconcile requires the ship Armory')
+     assert(view.native_category==category,'Equipment picker category changed before Apply')
+-    assert(targets.deployment_commit,'Equipment Apply unavailable')
+-    local players=assert(pointer(watch(commit_info.players_global,8)),'Equipment players unavailable')
++    local info,players_global=deployment_commit_source(category)
++    local unchanged=ctx.unchanged
++    ctx.unchanged=function()
++     local current,current_players=deployment_commit_source(category)
++     return current==info and current_players==players_global and unchanged()
++    end
++    local players=assert(pointer(watch(players_global,8)),'Equipment players unavailable')
+     local n=u32(watch(players+Players.count,4),0);assert(n>=1 and n<=Players.capacity,'Equipment player bounds rejected')
+     local local_player=assert(pointer(watch(players+Players.local_player,8)),'Equipment local player unavailable')
+     assert(u32(watch(local_player+Players.player_id,4),0)==ctx.player_id,'Equipment local player changed')
+     local flags=u32(watch(players+Players.flags,4),0)
+     assert(math.floor(flags/Players.flag_bit_3)%2==0 and math.floor(flags/Players.flag_bit_11)%2==0,'Unready before applying a variant')
+     local payload=watch(ctx.payload,Payload.size)
+-    local profile_slot=watch(targets.deployment_commit.profile_global,8)
++    local profile_slot=watch(info.profile_global,8)
+     local profile=assert(pointer(profile_slot),'Equipment profile unavailable')
+     local key=tostring(ctx.owner)..':'..tostring(ctx.payload)..profile_slot
+     if key~=commit_session_key then commit_session_key=key;commit_session={}end
+@@ -4267,6 +4350,7 @@
+     commit_snapshots[out]={category=category,ctx=ctx,payload=payload,profile=profile,player_id=ctx.player_id}
+     return out
+    end
++   assert(commit_info,'native Armory commit proof unavailable')
+    local old,current=watch(ctx.owner+Armory.committed,Loadout.size),watch(ctx.owner+Armory.pending,Loadout.size)
+    local mirrors=watch(ctx.owner+Armory.mirrors,Armory.mirrors_size)
+    local settings_slot=watch(commit_info.settings_global,8);local settings=assert(pointer(settings_slot),'native settings unavailable')
+@@ -4308,8 +4392,7 @@
+    assert(saved.category==category,'Equipment category changed before Apply')
+    if saved.ctx.payload then
+     assert(self:verify_commit(expected),'Equipment changed before Apply')
+-    local info=assert(category==Category.armor and targets.deployment_commit or targets.player_commits and targets.player_commits[category],
+-     'Equipment category setter unavailable');local calls=prepared()
++    local info=deployment_commit_source(category);local calls=prepared()
+     assert(calls.executable(info.entry)and type(calls.deployment_commit)=='function','Equipment commit backend unavailable')
+     local payload_offset=category==Category.helmet and Payload.helmet or category==Category.cape and Payload.cape or Payload.armor
+     local at=saved.ctx.payload+payload_offset;local desired=packed_u32(record.item_id)
+@@ -4323,9 +4406,11 @@
+      assert(read(span.at,span.n)==required,'Equipment evidence changed after assignment')
+     end
+     assert(catalog_result.verify_owned({id})==true,'Equipment ownership changed before native call')
++    deployment_commit_source(category)
+     attempted=true;assert(calls.deployment_commit(info.entry,saved.profile,saved.player_id,record.item_id)~=false,'Equipment native Apply failed')
+     live=context();assert(live.owner==saved.ctx.owner and live.payload==saved.ctx.payload,'Equipment owner changed during Apply')
+     assert(read(live.payload,Payload.size)==data and code_current(),'Equipment changed during Apply')
++    deployment_commit_source(category)
+     return true
+    end
+    assert(not expected.pending_nonarmor and mask_armor(saved.old)==mask_armor(saved.current)
+@@ -4525,6 +4610,57 @@
+ return M
+ 
+ end)()
++local NativeGridRenewal = (function()
++-- When a grid made without its cold parts is made again, and which grid is
++-- kept. The game runs a picker's code when the picker opens, so an opening is
++-- the moment to scan again: once per opening, while the new grid resolves the
++-- picker waits for it as it does for the first one. A new grid with fewer
++-- cold parts, or as few, is kept; a failed one gives the previous grid back.
++-- A screen whose renewal found nothing new while its picker stayed open is
++-- not renewed again, and no screen more than ATTEMPTS times. A picker that
++-- closed before the new grid resolved gave the game no time to run its code.
++-- Neither limit holds once a grid says code its cold parts wait for can be
++-- read (`grid:warmed()`): the game runs some picker code only when the player
++-- first points at a card, and each such word is a reason to scan again.
++-- No game reads of its own; the grids are the caller's.
++local M={ATTEMPTS=3}
++function M.new()
++ local self={}
++ local previous,previous_kind,opening_used,asked
++ local tried,spent={}, {}
++ -- `bridge` the grid in use, `open` whether a picker of screen kind `kind` is
++ -- up, `make()` a new resolving grid. Returns the grid to use and, when the
++ -- choice changed, a line for the log.
++ function self:step(bridge,open,kind,make)
++  if not open then opening_used=nil end
++  if previous then
++   if bridge.phase=='resolving'then return bridge end
++   local old,where,warm=previous,previous_kind,asked;previous=nil;previous_kind=nil;asked=nil
++   if bridge.phase=='ready'and #bridge.cold_parts<=#old.cold_parts then
++    if #bridge.cold_parts==#old.cold_parts and opening_used and not warm then tried[where]=true end
++    return bridge,#bridge.cold_parts==0 and'complete'or'still cold: '..table.concat(bridge.cold_parts,',')
++   end
++   if opening_used and not warm then tried[where]=true end
++   return old,'kept the previous grid: '..tostring(bridge.failure or'the new one has more cold parts')
++  end
++  if open and kind and not opening_used and bridge and bridge.phase=='ready'and #bridge.cold_parts>0
++   and not tried[kind]and(spent[kind]or 0)<M.ATTEMPTS then
++   opening_used=true;spent[kind]=(spent[kind]or 0)+1
++   previous,previous_kind=bridge,kind
++   return make(),'scanning again for '..table.concat(bridge.cold_parts,',')
++  end
++  if open and kind and bridge and bridge.phase=='ready'and #bridge.cold_parts>0
++   and type(bridge.warmed)=='function'and bridge:warmed()then
++   previous,previous_kind,asked=bridge,kind,true
++   return make(),'the game has loaded code since: scanning again for '..table.concat(bridge.cold_parts,',')
++  end
++  return bridge
++ end
++ return self
++end
++return M
++
++end)()
+ local NativeGridPresentation = (function()
+ -- Presentation-only construction policy. No FFI, addresses or native bindings.
+ -- The reviewed native bridge is injected by the Armory controller.
+@@ -4538,12 +4674,16 @@
+ end
+ local function check(value,message)assert(value==true,message)end
+ local function near(a,b)return type(a)=='number'and type(b)=='number'and a==a and b==b and math.abs(a-b)<.05 end
+-local function entry(value)
++-- `original` admits an item of the game's own list that the catalogue cannot
++-- name (an armor newer than its reference data): it is replayed exactly as
++-- the game listed it and is never a donor or an ownership claim.
++local function entry(value,original)
+  assert(type(value)=='table'and integer(value.offer_id,1,0xffffffff),'real nonzero offer required')
+- assert(type(value.kit_id)=='string'and value.kit_id:match('^armor:%x%x%x%x%x%x%x%x$')and value.owned==true,'owned Armor identity required')
++ local known=type(value.kit_id)=='string'and value.kit_id:match('^armor:%x%x%x%x%x%x%x%x$')~=nil and value.owned==true
++ assert(known or(original and value.kit_id==nil and value.owned==false),'owned Armor identity required')
+  assert(integer(value.group_key,0,0xffffffff),'u32 presentation group required')
+  assert(integer(value.flag_a,0,255)and integer(value.flag_b,0,255),'two exact native flag bytes required')
+- return {offer_id=value.offer_id,kit_id=value.kit_id,owned=true,group_key=value.group_key,
++ return {offer_id=value.offer_id,kit_id=value.kit_id,owned=known,group_key=value.group_key,
+   flag_a=value.flag_a,flag_b=value.flag_b}
+ end
+ local function layout(entries,source)
+@@ -4582,7 +4722,7 @@
+   or type(actual.groups)~='table'or #actual.groups~=#expected.groups then return false end
+  for i,value in ipairs(expected.entries)do
+   local a=actual.entries[i]
+-  if type(a)~='table'or a.owned~=true then return false end
++  if type(a)~='table'or a.owned~=value.owned then return false end
+   for _,key in ipairs({'offer_id','kit_id','group_key','flag_a','flag_b'})do if a[key]~=value[key]then return false end end
+  end
+  for i,row in ipairs(expected.rows)do local a=actual.rows[i]
+@@ -4608,10 +4748,12 @@
+  assert(type(cards)=='table'and #cards>=1 and #cards<=Grid.item_capacity and #cards+#source.entries<=Grid.item_capacity,'custom item capacity rejected')
+  local originals,offers,by_kit,keys,owned_ids,owned_seen={}, {}, {}, {}, {}, {}
+  for _,value in ipairs(source.entries)do
+-  local v=entry(value);assert(not offers[v.offer_id],'original native offers must be unique')
++  local v=entry(value,true);assert(not offers[v.offer_id],'original native offers must be unique')
+   offers[v.offer_id]=true;keys[v.group_key]=true;originals[#originals+1]=v
+-  by_kit[v.kit_id]=by_kit[v.kit_id]or v
+-  if not owned_seen[v.kit_id]then owned_ids[#owned_ids+1]=v.kit_id;owned_seen[v.kit_id]=true end
++  if v.owned then
++   by_kit[v.kit_id]=by_kit[v.kit_id]or v
++   if not owned_seen[v.kit_id]then owned_ids[#owned_ids+1]=v.kit_id;owned_seen[v.kit_id]=true end
++  end
+  end
+  for _,value in ipairs(policy and policy.registered_entries or {})do
+   local v=entry(value)
+@@ -4909,7 +5051,7 @@
+  end
+  assert(not reconcile or category==0,'a profile reconcile is an armor-category commit')
+  local field=category==1 and 'helmet_id' or category==2 and 'cape_id' or 'armor_id'
+- local caps=grid:commit_capabilities()
++ local caps=grid:commit_capabilities(category,opts)
+  if not(caps and caps.commit_verified)then return nil,'Native equipment commit is unavailable.'end
+  local first,why=player:sample();if not first then return nil,why end
+  local observations=setmetatable({},{__mode='k'})
+@@ -5864,7 +6006,11 @@
+    local has_others=false;for k,v in pairs(others)do if v and target[k]~=nil then has_others=true end end
+    if has_others then
+     local ran,accepted,message=pcall(original_start,instance,snapshot,now,others)
+-    if not ran or not accepted then return false,stop('Apply incomplete: '..tostring(ran and message or accepted))end
++    if not ran or not accepted then
++     -- DiverKit already distinguishes an untouched rejection from a partial apply.
++     -- Transmog has only prepared its operation; its armor phase has not begun.
++     return false,stop(ran and tostring(message) or 'Apply incomplete: '..tostring(accepted))
++    end
+     state.stage='equipment';instance.busy=true
+    else state.stage='armor';instance.busy=true end
+    report('apply_requested',target.transmog and target.transmog.label or 'original armor')
+@@ -9376,7 +9522,10 @@
+  assert(submit_at==n.at('render_world_submit')and n.intact('render_world_submit'),'render submission changed')
+  assert(update_at==n.at('render_world_update')and n.intact('render_world_update'),'render-world update changed')
+  assert(n.intact('ui_render_world_update_call'),'native update caller changed')
+- assert(n.intact('lua_render_world_update_call'),'Lua update caller changed')
++ -- The current publicLua update API is a stub. Prove the real dispatch
++ -- through the nativeApplication table and independent UI caller instead.
++ assert(n.ptr(n.ptr(n.at('engine_api'))+Layout.engine_api.application)==app,'render dispatch root moved')
++ assert(n.ptr(app+Api.update)==update_at,'render update dispatch moved')
+  local calls=n.api.calls or{}
+  local submit=calls.preview_submit or Calls.fn(api,'render_world_submit',submit_at)
+  local update=calls.preview_update or Calls.fn(api,'render_world_update',update_at)
+@@ -10892,7 +11041,8 @@
+  -- label -> the look its card stands for, from the last list build.
+  local function refresh_looks(tab)
+   local rows=host.rows(tab.catalog)
+-  if rows==looks_rows then return end
++  -- No saved variant yet gives no rows (nil): the first call still makes the tables.
++  if looks and rows==looks_rows then return end
+   looks_rows=rows;looks={};contents={};styles={}
+   for _,row in ipairs(rows or{})do
+    local uuid,word=row.key:match('^(%x+):(%x+)$')
+@@ -11097,7 +11247,7 @@
+   local cards=tab and type(tab.cards)=='table'and n:cards(c)or nil
+   if not cards then if job then stop('the picker left the list')end;return end
+   local current_style=host.style_revision and host.style_revision()or 0
+-  if current_style~=style_revision then looks_rows=nil;style_revision=current_style end
++  if current_style~=style_revision then looks_rows,looks=nil,nil;style_revision=current_style end
+   refresh_looks(tab)
+   local frame,frame_error=presentation(tab.slot)
+   self.visible_cards=#cards;self.visible_looks=0;self.preview_body=host.body()
+@@ -11991,6 +12141,11 @@
+ M.CAPTURE='preview-render.dds'
+ M.IDLE_FRAMES=1           -- first update on entry; no delayed model takeover
+ M.MODEL_FRAMES=1
++-- Build 26088801 keeps code it has not run yet unreadable; the game contract
++-- names such code with this phrase. Native entry points that are not loaded
++-- yet are asked for again every COLD_FRAMES, never switched off for it.
++local COLD=GameContract and GameContract.COLD or'not loaded yet'
++M.COLD_FRAMES=120
+ function M.files(fs,io_)
+  io_=io_ or io
+  local function path(name)return fs.directory..'/'..name end
+@@ -12025,6 +12180,7 @@
+  local batch_keys,renderer_initializations={},0
+  local preview_style,style_revision,capability_checked=nil,0,false
+  local inside,frame,idle=nil,0,0
++ local cold_until,cold_said=0,false
+  local root_inside
+  local failures,stopped,failure_reasons={},{},{}
+  local tile_sides,render_size={},nil -- back-buffer width -> height -> tile side (false: none)
+@@ -12364,6 +12520,8 @@
+   if stopped[name]then return end
+   local ok,why=pcall(fn,...)
+   if ok then return why end
++  -- Code the game has not run yet is no fault of the part: it is asked again.
++  if tostring(why):find(COLD,1,true)then return end
+   failures[name]=(failures[name]or 0)+1
+   if failures[name]>=3 then stopped[name]=true;failure_reasons[name]=tostring(why);report('armory_extras.'..name..'_off',tostring(why))end
+  end
+@@ -12386,7 +12544,13 @@
+   if off then return end
+   frame=frame+1
+   if not n then
++   if frame<cold_until then return end
+    local ok,why=pcall(start)
++   if not ok and tostring(why):find(COLD,1,true)then
++    -- Started again once the game has run that code; said once.
++    if not cold_said then cold_said=true;report('armory_extras.waiting',tostring(why))end
++    cold_until=frame+M.COLD_FRAMES;return
++   end
+    if not ok then off=tostring(why);report('armory_extras.off',off);return end
+    report('armory_extras.ready','native entry points verified')
+   end
+@@ -13992,6 +14156,10 @@
+   startup.next_sample=now+500
+   local grid=host.grid()
+   if not(grid and grid.phase=='ready')then return false end
++  -- The armor setter is proven from the Equipment Apply code. While the game
++  -- has not run that code the grid is made without it; restoring then would
++  -- fail for good, so the restore waits for it like for the grid itself.
++  if grid:cold('deployment_apply')then return false end
+   -- Nothing is timed before the caller can read a catalog at all, nor while
+   -- its read is held for another mod's values: the time starts over.
+   if host.restore_ready and not host.restore_ready()then startup.deadline=nil;return false end
+@@ -14129,7 +14297,7 @@
+      if not st.startup.finished or st.startup.active then return'startup restoration'end
+      if host.locked()then return'saved state needs recovery'end
+      local grid=host.grid()
+-     if not(host.catalog()and grid and grid.phase=='ready')then return'not ready'end
++     if not(host.catalog()and grid and grid.phase=='ready')or grid:cold('deployment_apply')then return'not ready'end
+      if host.armory_open and host.armory_open()then return'the Armory is open'end
+      if grid:idle_menu()~=true then return'a menu is open'end
+      return nil
+@@ -16549,18 +16717,57 @@
+  function armory.adapter()return ui_adapter end
+  function armory.stopped()return stopped end
+  function armory.latch_capture()screen.capture_latched=true end
+- function armory.ensure_grid()
+-  if not bridge then
+-   local found=ui_adapter:debug_bridge()
+-   -- Two globals the resolver found by signature are also in the fixed tables.
+-   local game=k:service('game')
+-   if game then game.alias('ui_manager',found.manager_global);game.alias('menu',found.menu_global)end
+-   bridge=mods.NativeGrid.new(found,report,nil,k:need('process'))
+-   -- The detail text of a modded piece is rewritten in the same update.
+-   bridge.on_preview=function(id,offer)
+-    local extras=k:service('extras');if extras then extras:selected(id,offer)end
+-   end
++ -- A grid that failed only on required code the game has not run yet is made
++ -- again while the Armory picker is open (`open`), where the game runs that
++ -- code: at once, then after 5, 10, 20... seconds. A grid that is ready
++ -- without some optional parts is made again by `renewal` when a picker of
++ -- screen kind `kind` opens.
++ local grid_cold={attempts=0}
++ local renewal=mods.NativeGridRenewal.new()
++ -- The adapter resolution (its cold_retries) the grid was made from. Once the
++ -- adapter has resolved again, from pristine state, because the mission
++ -- Equipment screen's code could be read, the grid is made again from it.
++ local grid_resolution
++ local function make_grid()
++  local found=ui_adapter:debug_bridge()
++  grid_resolution=ui_adapter.cold_retries
++  -- The catalogue resolver's progression global stands in for the grid's own
++  -- selection proof, whose code only the ship Armory runs.
++  local ok,data=pcall(catalog.bridge)
++  found.progression_global=ok and type(data)=='table'and data.progression or nil
++  found.catalog_bridge=ok and type(data)=='table'and data or nil
++  -- Two globals the resolver found by signature are also in the fixed tables.
++  local game=k:service('game')
++  if game then game.alias('ui_manager',found.manager_global);game.alias('menu',found.menu_global)end
++  local made=mods.NativeGrid.new(found,report,nil,k:need('process'))
++  -- The detail text of a modded piece is rewritten in the same update.
++  made.on_preview=function(id,offer)
++   local extras=k:service('extras');if extras then extras:selected(id,offer)end
++  end
++  return made
++ end
++ function armory.ensure_grid(open,kind)
++  if bridge and grid_resolution~=ui_adapter.cold_retries then
++   if bridge.release_view then bridge:release_view()end
++   report('grid.renewal','the Armory layout was resolved again')
++   bridge=nil;grid_cold={attempts=0};renewal=mods.NativeGridRenewal.new()
++  end
++  if bridge then
++   local line;bridge,line=renewal:step(bridge,open,kind,make_grid)
++   if line then report('grid.renewal',line)end
++  end
++  if bridge and bridge.phase=='failed'and bridge.cold then
++   if not open then grid_cold.at=nil;return bridge end
++   local now=os.clock()
++   if not grid_cold.at then
++    grid_cold.at=now+(grid_cold.attempts==0 and 0 or 5*2^(grid_cold.attempts-1))
++    report('grid.cold_retry',tostring(bridge.failure))
++   end
++   if now<grid_cold.at then return bridge end
++   grid_cold.at=nil;grid_cold.attempts=grid_cold.attempts+1
++   bridge=nil
+   end
++  if not bridge then bridge=make_grid()end
+   return bridge
+  end
+  if mods.VariantThumbnails then
+@@ -16921,7 +17128,7 @@
+    runtime.compat_ready=true;status('READY - open ship Armory Equipment')
+   end
+   if mods.NativeGrid and ui_adapter.phase=='ready' then
+-   armory.ensure_grid()
++   armory.ensure_grid(sample~=nil,sample and sample.kind)
+    if bridge.phase=='resolving'or(bridge.producer_status and bridge:producer_status()=='scanning')then
+     bridge:step()
+    end
+@@ -17092,6 +17299,7 @@
+  end})
+  k.health:define('game.grid',{owner='src/game/grid_symbols.lua',requires={'game.ui'},check=function()
+   if not bridge then return 'unknown','the equipment grid has not been read'end
++  if bridge.phase=='failed'and bridge.cold then return 'unknown','waiting for game code: '..tostring(bridge.failure)end
+   if bridge.phase=='failed'then return 'degraded','equipment grid resolution failed: '..tostring(bridge.failure)end
+   if bridge.phase~='ready'then return 'unknown','the equipment grid is still resolving'end
+   if bridge.code_failure then return 'degraded',tostring(bridge.code_failure)end
+@@ -17740,7 +17948,7 @@
+ return M
+ 
+ end)()
+-local HD2TM_OWN = {CreatorController=CreatorController, ClothingCompare=ClothingCompare, DebugArmory=DebugArmory, ArmorStatSemantics=ArmorStatSemantics, ArmorStatResolver=ArmorStatResolver, NativeGridModel=NativeGridModel, NativeGridFocus=NativeGridFocus, NativeGridProducers=NativeGridProducers, NativeGrid=NativeGrid, NativeGridPresentation=NativeGridPresentation, ArmorySection=ArmorySection, ArmorRefreshBridge=ArmorRefreshBridge, VariantSession=VariantSession, DiverKitCompat=DiverKitCompat, DiverKitBridge=DiverKitBridge, VariantLayout=VariantLayout, VariantWizard=VariantWizard, VariantCards=VariantCards, VariantThumbnails=VariantThumbnails, PreviewPixels=PreviewPixels, PreviewStore=PreviewStore, NativePreviewPixels=NativePreviewPixels, PreviewRebuild=PreviewRebuild, PreviewSubjects=PreviewSubjects, PreviewService=PreviewService, PreviewActorPool=PreviewActorPool, PreviewWorldGate=PreviewWorldGate, PreviewWorldFlush=PreviewWorldFlush, PreviewActor=PreviewActor, PreviewNativeEnvironment=PreviewNativeEnvironment, PreviewNativeProfiles=PreviewNativeProfiles, PreviewFullBackend=PreviewFullBackend, PreviewColour=PreviewColour, PreviewSettings=PreviewSettings, ConstConfig=ConstConfig, RenderConfig=RenderConfig, RenderHook=RenderHook, RenderCutout=RenderCutout, PreviewRender=PreviewRender, ArmoryNative=ArmoryNative, ArmoryPreviews=ArmoryPreviews, NativeText=NativeText, ArmoryModelRender=ArmoryModelRender, ArmoryExtras=ArmoryExtras, ArmorySlot=ArmorySlot, ArmorBaseStats=ArmorBaseStats, PassiveIconGeometry=PassiveIconGeometry, PassiveIconDraw=PassiveIconDraw, UiLayout=UiLayout, WizardPanel=WizardPanel, UiWorkflow=UiWorkflow, Panel=Panel, AccessoryUi=AccessoryUi, BootArmory=BootArmory, BootExtras=BootExtras, BootDiverKit=BootDiverKit, BootPanel=BootPanel}
++local HD2TM_OWN = {CreatorController=CreatorController, ClothingCompare=ClothingCompare, DebugArmory=DebugArmory, ArmorStatSemantics=ArmorStatSemantics, ArmorStatResolver=ArmorStatResolver, NativeGridModel=NativeGridModel, NativeGridFocus=NativeGridFocus, NativeGridProducers=NativeGridProducers, NativeGrid=NativeGrid, NativeGridRenewal=NativeGridRenewal, NativeGridPresentation=NativeGridPresentation, ArmorySection=ArmorySection, ArmorRefreshBridge=ArmorRefreshBridge, VariantSession=VariantSession, DiverKitCompat=DiverKitCompat, DiverKitBridge=DiverKitBridge, VariantLayout=VariantLayout, VariantWizard=VariantWizard, VariantCards=VariantCards, VariantThumbnails=VariantThumbnails, PreviewPixels=PreviewPixels, PreviewStore=PreviewStore, NativePreviewPixels=NativePreviewPixels, PreviewRebuild=PreviewRebuild, PreviewSubjects=PreviewSubjects, PreviewService=PreviewService, PreviewActorPool=PreviewActorPool, PreviewWorldGate=PreviewWorldGate, PreviewWorldFlush=PreviewWorldFlush, PreviewActor=PreviewActor, PreviewNativeEnvironment=PreviewNativeEnvironment, PreviewNativeProfiles=PreviewNativeProfiles, PreviewFullBackend=PreviewFullBackend, PreviewColour=PreviewColour, PreviewSettings=PreviewSettings, ConstConfig=ConstConfig, RenderConfig=RenderConfig, RenderHook=RenderHook, RenderCutout=RenderCutout, PreviewRender=PreviewRender, ArmoryNative=ArmoryNative, ArmoryPreviews=ArmoryPreviews, NativeText=NativeText, ArmoryModelRender=ArmoryModelRender, ArmoryExtras=ArmoryExtras, ArmorySlot=ArmorySlot, ArmorBaseStats=ArmorBaseStats, PassiveIconGeometry=PassiveIconGeometry, PassiveIconDraw=PassiveIconDraw, UiLayout=UiLayout, WizardPanel=WizardPanel, UiWorkflow=UiWorkflow, Panel=Panel, AccessoryUi=AccessoryUi, BootArmory=BootArmory, BootExtras=BootExtras, BootDiverKit=BootDiverKit, BootPanel=BootPanel}
+ -- Last lines of the Armory addon (tools/build.py puts its modules above, as
+ -- locals, and lists them in HD2TM_OWN). The addon's modules join the
+ -- foundation's by name, its stages are declared and started, and the checks of
